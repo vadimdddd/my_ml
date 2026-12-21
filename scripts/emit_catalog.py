@@ -527,6 +527,44 @@ def _ts():
 METHODS.extend(_ts())
 
 
+FAMILY_SPLIT = {
+    "my_tabular": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+    "my_timeseries": "Хвост ряда как тест. Случайный shuffle запрещён.",
+    "my_anomaly": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+    "my_clustering": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+    "my_nlp": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+    "my_cv": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+    "my_recommenders": "Дели по времени события, не случайно по строкам.",
+    "my_dimred": "Сначала fit на train, transform на test. t-SNE только для картинки.",
+    "my_survival": "Цензурированные объекты оставляй. Не выкидывай их как пропуски.",
+}
+FAMILY_HYPER = {
+    "my_tabular": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+    "my_timeseries": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+    "my_anomaly": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+    "my_clustering": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+    "my_nlp": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+    "my_cv": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+    "my_recommenders": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+    "my_dimred": "Число компонент выбирай по explained variance, не по красивой картинке.",
+    "my_survival": "Проверь пропорциональность рисков для Cox.",
+}
+
+
+def enrich(item: dict) -> dict:
+    family = item["family"]
+    item.setdefault("split", FAMILY_SPLIT[family])
+    item.setdefault("hyperparams", FAMILY_HYPER[family])
+    if family == "my_tabular":
+        item.setdefault(
+            "example",
+            f"python scripts/run_method.py --method {item['id']} --csv data/sample_table.csv --target target",
+        )
+    else:
+        item.setdefault("example", f"python scripts/run_method.py --method {item['id']}")
+    return item
+
+
 def card_markdown(item: dict) -> str:
     alts = "\n".join(
         f"- `{alt['id']}`: {alt['why']}" for alt in item["alternatives"]
@@ -568,6 +606,14 @@ def card_markdown(item: dict) -> str:
 
 {item["data"]}
 
+## Как делить выборку
+
+{item["split"]}
+
+## Гиперпараметры для старта
+
+{item["hyperparams"]}
+
 ## Метрики
 
 {metrics}
@@ -588,10 +634,18 @@ def card_markdown(item: dict) -> str:
 
 {questions}
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method {item["id"]}
+```
+
+Свои данные:
+
+```bash
+{item["example"]}
 ```
 
 Демо пишет `runs/{item["id"]}/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.
@@ -636,7 +690,7 @@ def family_readme(family: str, items: list[dict]) -> str:
 def main() -> None:
     from emit_catalog_rest import rest
 
-    methods = METHODS + rest(m)
+    methods = [enrich(item) for item in METHODS + rest(m)]
     ids = [item["id"] for item in methods]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate method ids")

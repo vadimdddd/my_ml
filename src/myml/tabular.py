@@ -23,8 +23,10 @@ from sklearn.linear_model import (
     LogisticRegression,
     Ridge,
 )
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import (
     accuracy_score,
+    brier_score_loss,
     f1_score,
     mean_absolute_error,
     r2_score,
@@ -229,6 +231,39 @@ def run_catboost() -> dict[str, Any]:
     proba = model.predict_proba(x_test)[:, 1]
     pred = (proba >= 0.5).astype(int)
     return {"task": "classification", "metrics": _cls_metrics(y_test, proba, pred)}
+
+
+def run_balanced_boosting() -> dict[str, Any]:
+    from lightgbm import LGBMClassifier
+
+    return _fit_cls(
+        LGBMClassifier(
+            n_estimators=140,
+            max_depth=4,
+            learning_rate=0.08,
+            class_weight="balanced",
+            random_state=42,
+            verbosity=-1,
+        ),
+        scale=False,
+    )
+
+
+def run_calibrated_proba() -> dict[str, Any]:
+    x_train, x_test, y_train, y_test = _split_cls()
+    base = Pipeline(
+        [
+            ("prep", _encode(x_train)),
+            ("model", LogisticRegression(max_iter=400, class_weight="balanced")),
+        ]
+    )
+    model = CalibratedClassifierCV(base, method="isotonic", cv=3)
+    model.fit(x_train, y_train)
+    proba = model.predict_proba(x_test)[:, 1]
+    pred = (proba >= 0.5).astype(int)
+    metrics = _cls_metrics(y_test, proba, pred)
+    metrics["brier"] = round(float(brier_score_loss(y_test, proba)), 4)
+    return {"task": "classification", "metrics": metrics}
 
 
 def run_gaussian_process() -> dict[str, Any]:

@@ -31,6 +31,14 @@
 
 Для GaussianNB — числовые столбцы. Для текста — счётчики или TF-IDF.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 accuracy, f1, logloss
@@ -52,10 +60,18 @@ accuracy, f1, logloss
 
 - Нужен самый быстрый baseline?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method naive_bayes
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method naive_bayes --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/naive_bayes/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

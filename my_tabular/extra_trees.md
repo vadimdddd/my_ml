@@ -31,6 +31,14 @@
 
 Как у случайного леса.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 roc_auc, f1, mae
@@ -51,10 +59,18 @@ roc_auc, f1, mae
 
 - Лес уже пробовали?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method extra_trees
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method extra_trees --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/extra_trees/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

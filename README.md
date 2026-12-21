@@ -1,13 +1,15 @@
 # Классическое машинное обучение: методы без нейросетей
 
-54 метода для таблиц, рядов, текстов, простых изображений, рекомендаций, кластеров, аномалий и времени до события. Репозиторий устроен как [my_containers](https://github.com/vadimdddd/my_containers): сначала таблица «какой метод брать», затем папки по типу задачи. Разница в том, что здесь нет нейросетей. Если по описанию задачи классического метода мало, агент должен сказать это прямо и указать контейнер из my_containers.
+61 метод для таблиц, рядов, текстов, простых изображений, рекомендаций, кластеров, аномалий и времени до события. Репозиторий устроен как [my_containers](https://github.com/vadimdddd/my_containers): сначала таблица «какой метод брать», затем папки по типу задачи. Разница в том, что здесь нет нейросетей. Если по описанию задачи классического метода мало, агент должен сказать это прямо и указать контейнер из my_containers.
 
 В коллекцию входит метод, у которого библиотека разрешает коммерческую разработку без раскрытия своего кода: BSD, MIT или Apache 2.0. GPL, AGPL и закрытые API сюда не кладутся.
 
 ## Содержание
 
 - Какой метод брать
+- Дерево выбора
 - Как агенту выбирать метод
+- Примеры ответов агента
 - Быстрый обзор
 - Структура репозитория
 - Что в каждой папке
@@ -29,19 +31,23 @@
 | Число по таблице, нужна формула | `my_tabular/linear_regression`, `ridge`, `lasso` | BSD-3-Clause | Ridge при корреляции, Lasso если нужен отбор признаков. |
 | Таблица, нелинейность, мало настройки | `my_tabular/random_forest`, `extra_trees` | BSD-3-Clause | Ансамбль деревьев, масштаб почти не нужен. |
 | Таблица, максимальная классическая точность | `my_tabular/xgboost`, `lightgbm`, `hist_gradient_boosting` | Apache 2.0 / MIT / BSD | Бустинг деревьев. LightGBM быстрее на больших таблицах. |
+| Редкий класс, важна полнота | `my_tabular/balanced_boosting` | MIT | Бустинг с балансом классов. |
+| Нужна честная вероятность | `my_tabular/calibrated_proba` | BSD-3-Clause | Калибровка score под частоту события. |
 | Много сырых категорий | `my_tabular/catboost` | Apache 2.0 | Категории без ручного кодирования. |
 | Мало строк, нужна неопределённость | `my_tabular/gaussian_process` | BSD-3-Clause | Прогноз и дисперсия. |
 | Правила если-то | `my_tabular/decision_tree` | BSD-3-Clause | Дерево читается человеком. |
 | Один ряд, сезон и тренд | `my_timeseries/holt_winters`, `theta`, `arima` | BSD-3-Clause | Сначала `seasonal_naive` как baseline. |
 | Прерывистый спрос с нулями | `my_timeseries/croston` | BSD-3-Clause | Отдельно размер события и интервал. |
 | Прогноз с календарём и лагами | `my_timeseries/lag_boosting` | BSD-3-Clause | Ряд становится таблицей. Split только по времени. |
+| Шум датчика, онлайн-уровень | `my_timeseries/kalman` | BSD-3-Clause | Фильтр отделяет шум от состояния. |
+| Скрытые режимы ряда | `my_timeseries/hmm` | BSD-3-Clause | Переключения норма / нагрузка / простой. |
 | Аномалии в таблице без разметки | `my_anomaly/isolation_forest` | BSD-3-Clause | Default для точечных выбросов. |
 | Аномалия локальная, плотность разная | `my_anomaly/local_outlier_factor` | BSD-3-Clause | Сравнение с соседями. |
 | Норма только в обучении, выборка мала | `my_anomaly/one_class_svm`, `elliptic_envelope` | BSD-3-Clause | Оболочка нормальных точек. |
 | Датчики, спектр, низкий ранг нормы | `my_anomaly/pca_residual` | BSD-3-Clause | Большой остаток восстановления. |
 | Сдвиг среднего в потоке | `my_anomaly/ewma_chart` | BSD-3-Clause | Карта контроля процесса. |
 | Сегменты, шаровые кластеры | `my_clustering/kmeans` | BSD-3-Clause | Нужно задать число групп. |
-| Кластеры сложной формы и шум | `my_clustering/dbscan` | BSD-3-Clause | Число групп заранее не нужно. |
+| Кластеры сложной формы и шум | `my_clustering/dbscan`, `hdbscan` | BSD-3-Clause | HDBSCAN устойчивее при разной плотности. |
 | Мягкая принадлежность | `my_clustering/gaussian_mixture` | BSD-3-Clause | Вероятность кластера. |
 | Класс короткого текста | `my_nlp/tfidf_linear`, `char_ngram` | BSD-3-Clause | Слова или символьные куски. |
 | Поиск по словам | `my_nlp/bm25` | BSD-3-Clause | Лексический рейтинг документов. |
@@ -51,7 +57,8 @@
 | Движение при неподвижной камере | `my_cv/mog2` | Apache 2.0 | Маска переднего плана. |
 | Маска одного объекта по рамке | `my_cv/grabcut` | Apache 2.0 | Без обучения классов. |
 | Рекомендации, холодный старт | `my_recommenders/popularity` | BSD-3-Clause | Обязательный baseline. |
-| Персональные рекомендации | `my_recommenders/item_knn`, `content_tfidf` | BSD-3-Clause | Оценки или текст карточки. |
+| Персональные рекомендации | `my_recommenders/item_knn`, `als`, `content_tfidf` | BSD-3-Clause | Оценки, скрытые факторы или текст карточки. |
+| Правила корзины | `my_recommenders/apriori` | BSD-3-Clause | Если A, то B по support и confidence. |
 | Сжать признаки | `my_dimred/pca`, `nmf`, `svd_lsa` | BSD-3-Clause | PCA для чисел, SVD для TF-IDF. |
 | Картинка кластеров | `my_dimred/tsne` | BSD-3-Clause | Только визуализация. |
 | Время до события с цензурой | `my_survival/kaplan_meier`, `cox_ph` | BSD-3-Clause | Кривая или факторы риска. |
@@ -69,6 +76,10 @@
 
 Простые изображения. Шаблон, HOG, цвет, фон, GrabCut работают на контролируемой сцене. Произвольные объекты, OCR страницы и вопрос по кадру — my_containers.
 
+## Дерево выбора
+
+Полное дерево: [DECISION.md](DECISION.md). Коротко: сначала тип входа, потом baseline, потом сильный метод каталога. Если вход — сырое фото сложной сцены, OCR или вопрос по кадру, смотри my_containers.
+
 ## Как агенту выбирать метод
 
 Агент читает этот README, затем `AGENTS.md` и `catalog/methods.json`. Порядок такой:
@@ -81,21 +92,25 @@
 
 Машиночитаемый каталог: `catalog/methods.json`. Поиск по фразе: `python scripts/suggest.py "текст задачи"`.
 
+## Примеры ответов агента
+
+Готовые разборы: [examples/agent_answers.md](examples/agent_answers.md). Там отток, прогноз спроса, поиск заявок, контролируемый кадр и случай, когда классики мало.
+
 ## Быстрый обзор
 
 | Папка | Задача | Методов | Ключевые методы |
 |---|---|---|---|
-| `my_tabular` | Классификация и регрессия таблиц | 16 | Logistic, Ridge/Lasso, Forest, XGBoost, LightGBM, CatBoost |
-| `my_timeseries` | Прогноз ряда | 6 | Seasonal naive, Holt-Winters, ARIMA, Theta, Croston, lag boosting |
+| `my_tabular` | Классификация и регрессия таблиц | 18 | Logistic, Ridge/Lasso, Forest, XGBoost, LightGBM, CatBoost, баланс, калибровка |
+| `my_timeseries` | Прогноз ряда | 8 | Seasonal naive, Holt-Winters, ARIMA, Theta, Croston, lag boosting, Kalman, HMM |
 | `my_anomaly` | Выбросы и сдвиг режима | 6 | Isolation Forest, LOF, One-Class SVM, PCA residual, EWMA |
-| `my_clustering` | Группы без разметки | 5 | k-means, DBSCAN, hierarchical, GMM, BIRCH |
+| `my_clustering` | Группы без разметки | 6 | k-means, DBSCAN, HDBSCAN, hierarchical, GMM, BIRCH |
 | `my_nlp` | Текст без трансформеров | 5 | TF-IDF, char n-grams, BM25, LDA, NMF |
 | `my_cv` | Простое зрение без CNN | 7 | Template, HOG+SVM, ORB, color hist, MOG2, watershed, GrabCut |
-| `my_recommenders` | Рекомендации | 3 | Popularity, item-kNN, content TF-IDF |
+| `my_recommenders` | Рекомендации | 5 | Popularity, item-kNN, ALS, content TF-IDF, Apriori |
 | `my_dimred` | Сжатие и обзор | 4 | PCA, SVD/LSA, NMF, t-SNE |
 | `my_survival` | Время до события | 2 | Kaplan-Meier, Cox |
 
-Итого: 54 метода. У каждого есть карточка и демо `python scripts/run_method.py --method <id>`.
+Итого: 61 метод. У каждого есть карточка и демо `python scripts/run_method.py --method <id>`. Табличный метод можно запустить на своём CSV.
 
 ## Структура репозитория
 
@@ -103,7 +118,11 @@
 my_ml/
   README.md
   AGENTS.md
+  DECISION.md
+  CONTRIBUTING.md
+  examples/agent_answers.md
   catalog/methods.json
+  data/sample_table.csv
   my_tabular/
   my_timeseries/
   my_anomaly/
@@ -129,6 +148,7 @@ my_ml/
 ```bash
 python -m pip install -r requirements.txt
 python scripts/run_method.py --method xgboost
+python scripts/run_method.py --method xgboost --csv data/sample_table.csv --target target
 python scripts/suggest.py "нужно предсказать отток клиентов по таблице, важна полнота"
 python scripts/check_repo.py
 ```

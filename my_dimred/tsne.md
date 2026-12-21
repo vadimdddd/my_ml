@@ -31,6 +31,14 @@
 
 Числовая таблица, лучше после PCA.
 
+## Как делить выборку
+
+Сначала fit на train, transform на test. t-SNE только для картинки.
+
+## Гиперпараметры для старта
+
+Число компонент выбирай по explained variance, не по красивой картинке.
+
 ## Метрики
 
 visual_separation
@@ -52,7 +60,15 @@ visual_separation
 
 - Это визуализация или признаки для модели?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
+
+```bash
+python scripts/run_method.py --method tsne
+```
+
+Свои данные:
 
 ```bash
 python scripts/run_method.py --method tsne

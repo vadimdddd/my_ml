@@ -83,3 +83,52 @@ def run_lag_boosting() -> dict[str, Any]:
     model.fit(x[:split], t[:split])
     pred = model.predict(x[split:])
     return {"task": "forecast", "metrics": _mae(t[split:], pred)}
+
+
+def run_kalman() -> dict[str, Any]:
+    y = series_seasonal()
+    train, test = y[:-12], y[-12:]
+    level = float(train[0])
+    trend = float(train[1] - train[0])
+    p_level, p_trend = 1.0, 1.0
+    q_level, q_trend, r = 0.05, 0.01, 0.8
+    for value in train:
+        level = level + trend
+        p_level += p_trend + q_level
+        p_trend += q_trend
+        k_level = p_level / (p_level + r)
+        k_trend = p_trend / (p_level + r)
+        innov = value - level
+        level += k_level * innov
+        trend += k_trend * innov
+        p_level *= 1 - k_level
+        p_trend *= 1 - k_trend
+    pred = np.array([level + trend * (step + 1) for step in range(len(test))])
+    return {"task": "forecast", "metrics": _mae(test, pred)}
+
+
+def run_hmm() -> dict[str, Any]:
+    y = series_seasonal()
+    obs = (y > np.median(y)).astype(int)
+    # Two hidden regimes, discrete emissions. Demo counts Viterbi switches.
+    start = np.array([0.5, 0.5])
+    trans = np.array([[0.92, 0.08], [0.10, 0.90]])
+    emit = np.array([[0.85, 0.15], [0.20, 0.80]])
+    n = len(obs)
+    dp = np.zeros((n, 2))
+    ptr = np.zeros((n, 2), dtype=int)
+    dp[0] = np.log(start + 1e-12) + np.log(emit[:, obs[0]] + 1e-12)
+    for t in range(1, n):
+        for state in range(2):
+            scores = dp[t - 1] + np.log(trans[:, state] + 1e-12)
+            ptr[t, state] = int(np.argmax(scores))
+            dp[t, state] = scores[ptr[t, state]] + np.log(emit[state, obs[t]] + 1e-12)
+    states = np.zeros(n, dtype=int)
+    states[-1] = int(np.argmax(dp[-1]))
+    for t in range(n - 2, -1, -1):
+        states[t] = ptr[t + 1, states[t + 1]]
+    switches = int(np.sum(states[1:] != states[:-1]))
+    return {
+        "task": "regimes",
+        "metrics": {"n_switches": switches, "share_state1": round(float(states.mean()), 4)},
+    }

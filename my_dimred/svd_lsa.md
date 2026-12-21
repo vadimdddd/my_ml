@@ -31,6 +31,14 @@ SVD на разреженной матрице даёт латентные те�
 
 Разреженные текстовые признаки.
 
+## Как делить выборку
+
+Сначала fit на train, transform на test. t-SNE только для картинки.
+
+## Гиперпараметры для старта
+
+Число компонент выбирай по explained variance, не по красивой картинке.
+
 ## Метрики
 
 explained_variance
@@ -51,7 +59,15 @@ explained_variance
 
 - Вход — TF-IDF?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
+
+```bash
+python scripts/run_method.py --method svd_lsa
+```
+
+Свои данные:
 
 ```bash
 python scripts/run_method.py --method svd_lsa

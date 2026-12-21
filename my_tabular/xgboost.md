@@ -31,6 +31,14 @@
 
 Таблица. Категории кодировать. Для дисбаланса задать scale_pos_weight.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 roc_auc, pr_auc, mae, rmse
@@ -57,10 +65,18 @@ roc_auc, pr_auc, mae, rmse
 - Есть ли время в строках?
 - Какая метрика важнее accuracy?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method xgboost
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method xgboost --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/xgboost/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

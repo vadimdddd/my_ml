@@ -31,6 +31,14 @@
 
 Равномерный ряд и известный период: 7, 12, 24.
 
+## Как делить выборку
+
+Хвост ряда как тест. Случайный shuffle запрещён.
+
+## Гиперпараметры для старта
+
+Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.
+
 ## Метрики
 
 mae, smape, mase
@@ -52,7 +60,15 @@ mae, smape, mase
 
 - Есть ли явный сезон?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
+
+```bash
+python scripts/run_method.py --method seasonal_naive
+```
+
+Свои данные:
 
 ```bash
 python scripts/run_method.py --method seasonal_naive

@@ -31,6 +31,14 @@
 
 Таблица с числовой целью. Проверить линейность хотя бы по графикам остатков.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 mae, rmse, r2
@@ -55,10 +63,18 @@ mae, rmse, r2
 - Цель непрерывная?
 - Нужна формула или только точность?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method linear_regression
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method linear_regression --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/linear_regression/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

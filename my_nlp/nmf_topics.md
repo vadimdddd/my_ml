@@ -31,6 +31,14 @@ NMF раскладывает матрицу TF-IDF на темы и веса д�
 
 TF-IDF документов.
 
+## Как делить выборку
+
+Одинаковые шаблоны не должны попадать и в train, и в test.
+
+## Гиперпараметры для старта
+
+Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.
+
 ## Метрики
 
 reconstruction_error
@@ -52,7 +60,15 @@ reconstruction_error
 
 - Темы по TF-IDF достаточны?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
+
+```bash
+python scripts/run_method.py --method nmf_topics
+```
+
+Свои данные:
 
 ```bash
 python scripts/run_method.py --method nmf_topics

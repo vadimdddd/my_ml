@@ -31,6 +31,14 @@
 
 События user-item.
 
+## Как делить выборку
+
+Дели по времени события, не случайно по строкам.
+
+## Гиперпараметры для старта
+
+Сначала popularity baseline, потом персональный метод, k=5 или 10.
+
 ## Метрики
 
 recall_at_k, coverage
@@ -52,7 +60,15 @@ recall_at_k, coverage
 
 - Есть ли история конкретного пользователя?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
+
+```bash
+python scripts/run_method.py --method popularity
+```
+
+Свои данные:
 
 ```bash
 python scripts/run_method.py --method popularity

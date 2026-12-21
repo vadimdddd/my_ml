@@ -45,7 +45,7 @@ FORBIDDEN = (
     "MLPClassifier",
     "MLPRegressor",
 )
-EXPECTED = 54
+EXPECTED = 61
 
 
 def fail(message: str) -> None:
@@ -90,6 +90,9 @@ def main() -> None:
         fail("README.md missing decision section")
     if "Шаблон ответа" not in agents:
         fail("AGENTS.md missing answer template")
+    for extra in ("DECISION.md", "CONTRIBUTING.md", "examples/agent_answers.md"):
+        if not (ROOT / extra).is_file():
+            fail(f"missing {extra}")
     families = set()
     for item in methods:
         for field in REQUIRED:
@@ -99,7 +102,13 @@ def main() -> None:
         if not card.is_file():
             fail(f"missing card {card.relative_to(ROOT)}")
         card_text = read_utf8(card)
-        for heading in ("## Когда брать", "## Почему этот метод", "## Чем заменить"):
+        for heading in (
+            "## Когда брать",
+            "## Почему этот метод",
+            "## Чем заменить",
+            "## Как делить выборку",
+            "## Гиперпараметры для старта",
+        ):
             if heading not in card_text:
                 fail(f"{card.relative_to(ROOT)}: missing {heading}")
         families.add(item["family"])

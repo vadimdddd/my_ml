@@ -31,6 +31,14 @@
 
 Числовая таблица. Категории кодировать или перейти на CatBoost/LightGBM.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 roc_auc, pr_auc, mae
@@ -51,10 +59,18 @@ roc_auc, pr_auc, mae
 
 - Можно ли остаться только на sklearn?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method hist_gradient_boosting
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method hist_gradient_boosting --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/hist_gradient_boosting/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

@@ -31,6 +31,14 @@
 
 Числовые и категориальные столбцы, целевой класс. Пропуски заполнить. Категории кодировать.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 roc_auc, pr_auc, logloss, f1
@@ -55,10 +63,18 @@ roc_auc, pr_auc, logloss, f1
 - Цель — класс или число?
 - Нужно ли объяснять вклад признаков?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method logistic_regression
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method logistic_regression --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/logistic_regression/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

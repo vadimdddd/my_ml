@@ -47,7 +47,10 @@
       "questions": [
         "Цель — класс или число?",
         "Нужно ли объяснять вклад признаков?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method logistic_regression --csv data/sample_table.csv --target target"
     },
     {
       "id": "linear_regression",
@@ -94,7 +97,10 @@
       "questions": [
         "Цель непрерывная?",
         "Нужна формула или только точность?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method linear_regression --csv data/sample_table.csv --target target"
     },
     {
       "id": "ridge",
@@ -134,7 +140,10 @@
       "neural_instead": "Сырые изображения вместо таблицы.",
       "questions": [
         "Признаки сильно коррелируют?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method ridge --csv data/sample_table.csv --target target"
     },
     {
       "id": "lasso",
@@ -175,7 +184,10 @@
       "neural_instead": "Нужны нелинейные представления сырого сигнала.",
       "questions": [
         "Нужен короткий список признаков?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method lasso --csv data/sample_table.csv --target target"
     },
     {
       "id": "elastic_net",
@@ -216,7 +228,10 @@
       "neural_instead": "Сырые неструктурированные входы.",
       "questions": [
         "Признаки идут коррелирующими группами?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method elastic_net --csv data/sample_table.csv --target target"
     },
     {
       "id": "knn",
@@ -258,7 +273,10 @@
       "neural_instead": "Поиск похожих картинок современным эмбеддингом — my_containers, DINOv2/SigLIP.",
       "questions": [
         "Объекты близки в пространстве признаков?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method knn --csv data/sample_table.csv --target target"
     },
     {
       "id": "svm",
@@ -300,7 +318,10 @@
       "neural_instead": "Картинки и тексты большого объёма.",
       "questions": [
         "Выборка меньше десятков тысяч строк?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method svm --csv data/sample_table.csv --target target"
     },
     {
       "id": "naive_bayes",
@@ -343,7 +364,10 @@
       "neural_instead": "Сложный смысл текста, сарказм, длинный контекст.",
       "questions": [
         "Нужен самый быстрый baseline?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method naive_bayes --csv data/sample_table.csv --target target"
     },
     {
       "id": "decision_tree",
@@ -385,7 +409,10 @@
       "neural_instead": "Сырые пиксели.",
       "questions": [
         "Нужно показать правила решения?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method decision_tree --csv data/sample_table.csv --target target"
     },
     {
       "id": "random_forest",
@@ -426,7 +453,10 @@
       "neural_instead": "Сырые изображения.",
       "questions": [
         "Можно ли пожертвовать чуть точности ради простоты?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method random_forest --csv data/sample_table.csv --target target"
     },
     {
       "id": "extra_trees",
@@ -466,7 +496,10 @@
       "neural_instead": "Сырые картинки.",
       "questions": [
         "Лес уже пробовали?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method extra_trees --csv data/sample_table.csv --target target"
     },
     {
       "id": "hist_gradient_boosting",
@@ -506,7 +539,10 @@
       "neural_instead": "Сырые неструктурированные входы.",
       "questions": [
         "Можно ли остаться только на sklearn?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method hist_gradient_boosting --csv data/sample_table.csv --target target"
     },
     {
       "id": "xgboost",
@@ -560,7 +596,10 @@
         "Данные табличные?",
         "Есть ли время в строках?",
         "Какая метрика важнее accuracy?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method xgboost --csv data/sample_table.csv --target target"
     },
     {
       "id": "lightgbm",
@@ -602,7 +641,10 @@
       "neural_instead": "Сырые картинки и тексты.",
       "questions": [
         "Строк десятки тысяч и больше?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method lightgbm --csv data/sample_table.csv --target target"
     },
     {
       "id": "catboost",
@@ -643,7 +685,10 @@
       "neural_instead": "Сырой текст или изображение в ячейке.",
       "questions": [
         "Есть ли категориальные столбцы без кодирования?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method catboost --csv data/sample_table.csv --target target"
     },
     {
       "id": "gaussian_process",
@@ -687,7 +732,10 @@
       "questions": [
         "Строк меньше нескольких сотен?",
         "Нужна неопределённость?"
-      ]
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method gaussian_process --csv data/sample_table.csv --target target"
     },
     {
       "id": "seasonal_naive",
@@ -728,7 +776,10 @@
       "neural_instead": "Сотни рядов и сложные внешние факторы при большом бюджете — всё равно сначала этот baseline.",
       "questions": [
         "Есть ли явный сезон?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method seasonal_naive"
     },
     {
       "id": "holt_winters",
@@ -769,7 +820,10 @@
       "questions": [
         "Один ряд или много?",
         "Есть сезон и тренд?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method holt_winters"
     },
     {
       "id": "arima",
@@ -811,7 +865,10 @@
       "questions": [
         "Ряд один?",
         "Нужна интерпретируемая диагностика?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method arima"
     },
     {
       "id": "theta",
@@ -851,7 +908,10 @@
       "neural_instead": "Глобальная модель на тысячах рядов.",
       "questions": [
         "Нужен сильный метод без долгого подбора порядка?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method theta"
     },
     {
       "id": "croston",
@@ -891,7 +951,10 @@
       "neural_instead": "Не требуется: сначала классика прерывистого спроса.",
       "questions": [
         "Много ли нулей в ряде?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method croston"
     },
     {
       "id": "lag_boosting",
@@ -933,7 +996,10 @@
       "neural_instead": "Сырые последовательности без табличных лагов и большой бюджет.",
       "questions": [
         "Есть внешние признаки кроме самого ряда?"
-      ]
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method lag_boosting"
     },
     {
       "id": "isolation_forest",
@@ -975,7 +1041,10 @@
       "questions": [
         "Есть ли разметка аномалий?",
         "Аномалия точечная или смена режима?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method isolation_forest"
     },
     {
       "id": "one_class_svm",
@@ -1014,7 +1083,10 @@
       "neural_instead": "Картинки дефектов.",
       "questions": [
         "Обучение только на норме?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method one_class_svm"
     },
     {
       "id": "local_outlier_factor",
@@ -1053,7 +1125,10 @@
       "neural_instead": "Визуальные аномалии.",
       "questions": [
         "Плотность кластеров разная?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method local_outlier_factor"
     },
     {
       "id": "elliptic_envelope",
@@ -1092,7 +1167,10 @@
       "neural_instead": "Сложные визуальные паттерны.",
       "questions": [
         "Норма одно облако?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method elliptic_envelope"
     },
     {
       "id": "pca_residual",
@@ -1132,7 +1210,10 @@
       "neural_instead": "Автоэнкодер имеет смысл только если линейный остаток уже не работает и данных много.",
       "questions": [
         "Датчики коррелируют и норма низкоразмерна?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method pca_residual"
     },
     {
       "id": "ewma_chart",
@@ -1172,7 +1253,10 @@
       "neural_instead": "Не нужен для простой карты контроля.",
       "questions": [
         "Это поток во времени?"
-      ]
+      ],
+      "split": "Норму для обучения отделяй от проверки. Порог не подбирай по тесту.",
+      "hyperparams": "contamination или nu задают ожидаемую долю выбросов, не качество.",
+      "example": "python scripts/run_method.py --method ewma_chart"
     },
     {
       "id": "kmeans",
@@ -1212,7 +1296,10 @@
       "neural_instead": "Кластеризация картинок по сырым пикселям.",
       "questions": [
         "Можно ли задать число групп?"
-      ]
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method kmeans"
     },
     {
       "id": "dbscan",
@@ -1252,7 +1339,10 @@
       "neural_instead": "Сегментация изображений.",
       "questions": [
         "Есть шум и сложная форма?"
-      ]
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method dbscan"
     },
     {
       "id": "agglomerative",
@@ -1291,7 +1381,10 @@
       "neural_instead": "Иерархия картинок.",
       "questions": [
         "Нужна дендрограмма?"
-      ]
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method agglomerative"
     },
     {
       "id": "gaussian_mixture",
@@ -1331,7 +1424,10 @@
       "neural_instead": "Сложные многообразия картинок.",
       "questions": [
         "Нужна вероятность кластера?"
-      ]
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method gaussian_mixture"
     },
     {
       "id": "birch",
@@ -1368,7 +1464,10 @@
       "neural_instead": "Большие коллекции изображений.",
       "questions": [
         "Объектов очень много?"
-      ]
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method birch"
     },
     {
       "id": "tfidf_linear",
@@ -1409,7 +1508,10 @@
       "questions": [
         "Тексты короткие?",
         "Классы держатся на словаре темы?"
-      ]
+      ],
+      "split": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+      "hyperparams": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+      "example": "python scripts/run_method.py --method tfidf_linear"
     },
     {
       "id": "char_ngram",
@@ -1447,7 +1549,10 @@
       "neural_instead": "Длинные документы со сложным смыслом.",
       "questions": [
         "Много опечаток или артикулов?"
-      ]
+      ],
+      "split": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+      "hyperparams": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+      "example": "python scripts/run_method.py --method char_ngram"
     },
     {
       "id": "bm25",
@@ -1488,7 +1593,10 @@
       "neural_instead": "Семантический поиск по смыслу: эмбеддинги из my_containers, если лексики мало.",
       "questions": [
         "Поиск по словам или по смыслу?"
-      ]
+      ],
+      "split": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+      "hyperparams": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+      "example": "python scripts/run_method.py --method bm25"
     },
     {
       "id": "lda",
@@ -1527,7 +1635,10 @@
       "neural_instead": "Тема как свободное резюме документа.",
       "questions": [
         "Разметки нет, нужен обзор тем?"
-      ]
+      ],
+      "split": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+      "hyperparams": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+      "example": "python scripts/run_method.py --method lda"
     },
     {
       "id": "nmf_topics",
@@ -1565,7 +1676,10 @@
       "neural_instead": "Свободное резюме.",
       "questions": [
         "Темы по TF-IDF достаточны?"
-      ]
+      ],
+      "split": "Одинаковые шаблоны не должны попадать и в train, и в test.",
+      "hyperparams": "Для слов ngram (1,2). Для опечаток символьные n-граммы 3-5.",
+      "example": "python scripts/run_method.py --method nmf_topics"
     },
     {
       "id": "template_match",
@@ -1605,7 +1719,10 @@
       "neural_instead": "Произвольные объекты на фото: my_containers, детекторы.",
       "questions": [
         "Объект всегда выглядит одинаково?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method template_match"
     },
     {
       "id": "hog_svm",
@@ -1646,7 +1763,10 @@
       "questions": [
         "Фон простой?",
         "Классов мало?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method hog_svm"
     },
     {
       "id": "orb_match",
@@ -1686,7 +1806,10 @@
       "neural_instead": "Сопоставление сложных сцен: SuperPoint в my_containers не входит из-за лицензии весов; для сложных сцен смотри разрешённые детекторы.",
       "questions": [
         "На объекте есть углы и текстура?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method orb_match"
     },
     {
       "id": "color_hist",
@@ -1726,7 +1849,10 @@
       "neural_instead": "Поиск похожего кадра по смыслу: my_containers.",
       "questions": [
         "Цвет несёт класс?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method color_hist"
     },
     {
       "id": "mog2",
@@ -1766,7 +1892,10 @@
       "neural_instead": "Детекция классов на движущейся камере: my_containers.",
       "questions": [
         "Камера неподвижна?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method mog2"
     },
     {
       "id": "watershed",
@@ -1805,7 +1934,10 @@
       "neural_instead": "Семантическая сегментация классов: my_containers.",
       "questions": [
         "Объекты касаются друг друга?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method watershed"
     },
     {
       "id": "grabcut",
@@ -1844,7 +1976,10 @@
       "neural_instead": "Маска по точке на сложной сцене: SAM 2 в my_containers.",
       "questions": [
         "Есть рамка вокруг одного объекта?"
-      ]
+      ],
+      "split": "Кадры одной сцены или одной детали не разноси случайно между train и test.",
+      "hyperparams": "Порог и размер шаблона подбирай на контрольных кадрах той же камеры.",
+      "example": "python scripts/run_method.py --method grabcut"
     },
     {
       "id": "popularity",
@@ -1884,7 +2019,10 @@
       "neural_instead": "Не нужен для baseline.",
       "questions": [
         "Есть ли история конкретного пользователя?"
-      ]
+      ],
+      "split": "Дели по времени события, не случайно по строкам.",
+      "hyperparams": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+      "example": "python scripts/run_method.py --method popularity"
     },
     {
       "id": "item_knn",
@@ -1923,7 +2061,10 @@
       "neural_instead": "Огромный каталог и сложные последовательности кликов.",
       "questions": [
         "Есть пересечения пользователей по объектам?"
-      ]
+      ],
+      "split": "Дели по времени события, не случайно по строкам.",
+      "hyperparams": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+      "example": "python scripts/run_method.py --method item_knn"
     },
     {
       "id": "content_tfidf",
@@ -1962,7 +2103,10 @@
       "neural_instead": "Семантическая близость описаний разными словами.",
       "questions": [
         "Есть описания объектов?"
-      ]
+      ],
+      "split": "Дели по времени события, не случайно по строкам.",
+      "hyperparams": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+      "example": "python scripts/run_method.py --method content_tfidf"
     },
     {
       "id": "pca",
@@ -2002,7 +2146,10 @@
       "neural_instead": "Нелинейный эмбеддинг картинок.",
       "questions": [
         "Признаки числовые и коррелируют?"
-      ]
+      ],
+      "split": "Сначала fit на train, transform на test. t-SNE только для картинки.",
+      "hyperparams": "Число компонент выбирай по explained variance, не по красивой картинке.",
+      "example": "python scripts/run_method.py --method pca"
     },
     {
       "id": "svd_lsa",
@@ -2040,7 +2187,10 @@
       "neural_instead": "Семантический поиск.",
       "questions": [
         "Вход — TF-IDF?"
-      ]
+      ],
+      "split": "Сначала fit на train, transform на test. t-SNE только для картинки.",
+      "hyperparams": "Число компонент выбирай по explained variance, не по красивой картинке.",
+      "example": "python scripts/run_method.py --method svd_lsa"
     },
     {
       "id": "nmf",
@@ -2079,7 +2229,10 @@
       "neural_instead": "Не требуется.",
       "questions": [
         "Все значения неотрицательные?"
-      ]
+      ],
+      "split": "Сначала fit на train, transform на test. t-SNE только для картинки.",
+      "hyperparams": "Число компонент выбирай по explained variance, не по красивой картинке.",
+      "example": "python scripts/run_method.py --method nmf"
     },
     {
       "id": "tsne",
@@ -2117,7 +2270,10 @@
       "neural_instead": "Не требуется.",
       "questions": [
         "Это визуализация или признаки для модели?"
-      ]
+      ],
+      "split": "Сначала fit на train, transform на test. t-SNE только для картинки.",
+      "hyperparams": "Число компонент выбирай по explained variance, не по красивой картинке.",
+      "example": "python scripts/run_method.py --method tsne"
     },
     {
       "id": "kaplan_meier",
@@ -2156,7 +2312,10 @@
       "neural_instead": "Не требуется для базовой кривой.",
       "questions": [
         "Есть цензурирование?"
-      ]
+      ],
+      "split": "Цензурированные объекты оставляй. Не выкидывай их как пропуски.",
+      "hyperparams": "Проверь пропорциональность рисков для Cox.",
+      "example": "python scripts/run_method.py --method kaplan_meier"
     },
     {
       "id": "cox_ph",
@@ -2196,7 +2355,319 @@
       "neural_instead": "Не требуется.",
       "questions": [
         "Есть время до события и цензура?"
-      ]
+      ],
+      "split": "Цензурированные объекты оставляй. Не выкидывай их как пропуски.",
+      "hyperparams": "Проверь пропорциональность рисков для Cox.",
+      "example": "python scripts/run_method.py --method cox_ph"
+    },
+    {
+      "id": "balanced_boosting",
+      "family": "my_tabular",
+      "title": "Бустинг с балансом классов",
+      "license": "MIT",
+      "library": "lightgbm",
+      "tasks": [
+        "tabular_classification",
+        "imbalance"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_and_probability",
+      "needs_labels": true,
+      "min_samples": 150,
+      "interpretability": "medium",
+      "when": "Таблица, редкий положительный класс, обычная accuracy врёт.",
+      "why": "Бустинг с class_weight поднимает редкий класс и сохраняет нелинейность табличных признаков.",
+      "not_when": "Классы почти равны и нужна только прозрачная формула.",
+      "data": "Таблица с дисбалансом. Split стратифицированный. Порог подбирать по PR-кривой.",
+      "metrics": [
+        "pr_auc",
+        "f1",
+        "recall"
+      ],
+      "pitfalls": [
+        "Смотреть только accuracy.",
+        "Случайно выкинуть редкий класс из теста."
+      ],
+      "alternatives": [
+        {
+          "id": "logistic_regression",
+          "why": "Нужен простой baseline с class_weight."
+        },
+        {
+          "id": "xgboost",
+          "why": "Дисбаланс умеренный, важнее общая точность."
+        }
+      ],
+      "neural_instead": "Редкий брак на сырых фото: my_containers, не табличный бустинг.",
+      "questions": [
+        "Какая доля редкого класса?",
+        "Важнее полнота или точность?"
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method balanced_boosting --csv data/sample_table.csv --target target"
+    },
+    {
+      "id": "calibrated_proba",
+      "family": "my_tabular",
+      "title": "Калибровка вероятностей",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "probability"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "calibrated_probability",
+      "needs_labels": true,
+      "min_samples": 120,
+      "interpretability": "medium",
+      "when": "Нужна вероятность, по которой принимают решение или считают риск, а не только класс.",
+      "why": "Калибровка подгоняет score модели к реальной частоте события. Isotonic или Platt поверх baseline.",
+      "not_when": "Нужен только жёсткий класс и порог не используется.",
+      "data": "Отдельный калибровочный кусок или CV. Не калибровать на том же наборе, где учили модель.",
+      "metrics": [
+        "brier",
+        "logloss",
+        "roc_auc"
+      ],
+      "pitfalls": [
+        "Калибровать на train.",
+        "Путать хороший ROC AUC с хорошей вероятностью."
+      ],
+      "alternatives": [
+        {
+          "id": "logistic_regression",
+          "why": "Линейная модель уже часто неплохо калибрована."
+        }
+      ],
+      "neural_instead": "Вероятности нейросети тоже калибруют отдельно, но это уже my_containers.",
+      "questions": [
+        "Решение зависит от порога вероятности?"
+      ],
+      "split": "Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.",
+      "hyperparams": "Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.",
+      "example": "python scripts/run_method.py --method calibrated_proba --csv data/sample_table.csv --target target"
+    },
+    {
+      "id": "hdbscan",
+      "family": "my_clustering",
+      "title": "HDBSCAN",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering",
+        "noise"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_id",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Кластеры разной плотности, есть шум, число групп заранее неизвестно.",
+      "why": "Иерархия плотности устойчивее DBSCAN, когда один eps не подходит всем группам.",
+      "not_when": "Нужно жёстко задать число сегментов.",
+      "data": "Масштабированная таблица, min_cluster_size по смыслу задачи.",
+      "metrics": [
+        "silhouette",
+        "n_noise"
+      ],
+      "pitfalls": [
+        "Слишком маленький min_cluster_size.",
+        "Интерпретировать шум как отдельный бизнес-сегмент без проверки."
+      ],
+      "alternatives": [
+        {
+          "id": "dbscan",
+          "why": "Плотность кластеров примерно одинаковая."
+        }
+      ],
+      "neural_instead": "Кластеры картинок по сырым пикселям.",
+      "questions": [
+        "Плотность групп разная?",
+        "Можно ли оставить часть точек шумом?"
+      ],
+      "split": "Масштаб на всей выборке допустим, но бизнес-проверку делай на отложенных объектах.",
+      "hyperparams": "Масштаб обязателен. k или min_cluster_size проверяй силуэтом и смыслом групп.",
+      "example": "python scripts/run_method.py --method hdbscan"
+    },
+    {
+      "id": "als",
+      "family": "my_recommenders",
+      "title": "ALS для неявных оценок",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "recommendation"
+      ],
+      "input_types": [
+        "events"
+      ],
+      "output": "ranked_items",
+      "needs_labels": false,
+      "min_samples": 50,
+      "interpretability": "low",
+      "when": "Есть матрица пользователь-объект, пересечений достаточно, нужна персонализация сильнее kNN.",
+      "why": "Раскладывает матрицу на скрытые факторы пользователя и объекта.",
+      "not_when": "Почти нет пересечений или каталог живёт только за счёт текста карточки.",
+      "data": "События user-item, лучше неявные клики или покупки.",
+      "metrics": [
+        "recall_at_k",
+        "ndcg"
+      ],
+      "pitfalls": [
+        "Учить на случайном split без учёта времени.",
+        "Не сравнивать с popularity."
+      ],
+      "alternatives": [
+        {
+          "id": "item_knn",
+          "why": "Нужна более простая и объяснимая схема."
+        }
+      ],
+      "neural_instead": "Очень длинные последовательности кликов.",
+      "questions": [
+        "Матрица достаточно плотная?"
+      ],
+      "split": "Дели по времени события, не случайно по строкам.",
+      "hyperparams": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+      "example": "python scripts/run_method.py --method als"
+    },
+    {
+      "id": "apriori",
+      "family": "my_recommenders",
+      "title": "Apriori: правила ассоциаций",
+      "license": "BSD-3-Clause",
+      "library": "custom",
+      "tasks": [
+        "association",
+        "recommendation"
+      ],
+      "input_types": [
+        "events"
+      ],
+      "output": "rules",
+      "needs_labels": false,
+      "min_samples": 20,
+      "interpretability": "high",
+      "when": "Корзина или набор совместных событий, нужны правила вида «если A, то B».",
+      "why": "Считает support и confidence частых наборов. Правила читаются бизнесом.",
+      "not_when": "Нужен персональный рейтинг для пользователя с историей.",
+      "data": "Транзакции: список объектов в одном чеке или визите.",
+      "metrics": [
+        "support",
+        "confidence",
+        "lift"
+      ],
+      "pitfalls": [
+        "Слишком низкий support даёт мусор.",
+        "Путать правило с причинностью."
+      ],
+      "alternatives": [
+        {
+          "id": "item_knn",
+          "why": "Нужна персональная рекомендация, не правило корзины."
+        }
+      ],
+      "neural_instead": "Не требуется.",
+      "questions": [
+        "Это корзины совместных объектов?"
+      ],
+      "split": "Дели по времени события, не случайно по строкам.",
+      "hyperparams": "Сначала popularity baseline, потом персональный метод, k=5 или 10.",
+      "example": "python scripts/run_method.py --method apriori"
+    },
+    {
+      "id": "kalman",
+      "family": "my_timeseries",
+      "title": "Фильтр Калмана",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "forecast",
+        "smoothing"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 20,
+      "interpretability": "medium",
+      "when": "Ряд с шумом датчика, уровень и тренд меняются плавно, нужен онлайн-прогноз.",
+      "why": "Обновляет скрытое состояние по мере поступления измерений и отделяет шум от уровня.",
+      "not_when": "Сильный календарный сезон без отдельной сезонной компоненты.",
+      "data": "Упорядоченный ряд измерений.",
+      "metrics": [
+        "mae",
+        "rmse"
+      ],
+      "pitfalls": [
+        "Неверные шумы процесса и измерения.",
+        "Игнорировать сезон."
+      ],
+      "alternatives": [
+        {
+          "id": "holt_winters",
+          "why": "Есть явный сезон и пакетный прогноз."
+        }
+      ],
+      "neural_instead": "Не требуется для простого сглаживания датчика.",
+      "questions": [
+        "Это поток измерений с шумом?"
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method kalman"
+    },
+    {
+      "id": "hmm",
+      "family": "my_timeseries",
+      "title": "Скрытая марковская модель",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "regimes",
+        "series_states"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "hidden_states",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Ряд переключается между скрытыми режимами: норма, нагрузка, простой.",
+      "why": "HMM описывает переходы между состояниями и наблюдения внутри режима.",
+      "not_when": "Нужен только прогноз следующего числа без режимов.",
+      "data": "Ряд или дискретизированные наблюдения, число режимов задаётся.",
+      "metrics": [
+        "n_switches",
+        "state_share"
+      ],
+      "pitfalls": [
+        "Слишком много скрытых состояний.",
+        "Интерпретировать режим без проверки на процессе."
+      ],
+      "alternatives": [
+        {
+          "id": "ewma_chart",
+          "why": "Нужен только сигнал о сдвиге, не разметка режимов."
+        }
+      ],
+      "neural_instead": "Сложные режимы по видео.",
+      "questions": [
+        "Есть ли скрытые режимы процесса?"
+      ],
+      "split": "Хвост ряда как тест. Случайный shuffle запрещён.",
+      "hyperparams": "Сначала seasonal naive. Период сезона задай явно: 7, 12 или 24.",
+      "example": "python scripts/run_method.py --method hmm"
     }
   ]
 }

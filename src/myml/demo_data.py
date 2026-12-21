@@ -124,6 +124,19 @@ def ratings() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def transactions() -> list[list[str]]:
+    return [
+        ["насос", "клапан", "акт"],
+        ["насос", "клапан"],
+        ["насос", "подшипник"],
+        ["счет", "акт"],
+        ["счет", "акт", "договор"],
+        ["клапан", "акт"],
+        ["насос", "клапан", "подшипник"],
+        ["счет", "договор"],
+    ]
+
+
 def survival_table(n: int = 240) -> pd.DataFrame:
     age = RNG.normal(50, 8, size=n)
     risk = RNG.integers(0, 2, size=n)

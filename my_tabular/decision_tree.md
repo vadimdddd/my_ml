@@ -31,6 +31,14 @@
 
 Пропуски обработать. Категории можно кодировать или оставить для реализаций с native category.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 f1, roc_auc, mae
@@ -52,10 +60,18 @@ f1, roc_auc, mae
 
 - Нужно показать правила решения?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method decision_tree
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method decision_tree --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/decision_tree/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

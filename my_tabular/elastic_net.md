@@ -31,6 +31,14 @@
 
 Масштабированная таблица.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 mae, rmse, r2
@@ -52,10 +60,18 @@ mae, rmse, r2
 
 - Признаки идут коррелирующими группами?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method elastic_net
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method elastic_net --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/elastic_net/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.

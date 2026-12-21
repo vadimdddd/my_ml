@@ -31,6 +31,14 @@
 
 Таблица со строковыми категориями. Указать cat_features.
 
+## Как делить выборку
+
+Стратифицированный hold-out или CV. Если в строках есть время, дели только по времени.
+
+## Гиперпараметры для старта
+
+Начни с глубины 4-8, learning_rate 0.05-0.1, class_weight при дисбалансе.
+
 ## Метрики
 
 roc_auc, pr_auc, mae
@@ -52,10 +60,18 @@ roc_auc, pr_auc, mae
 
 - Есть ли категориальные столбцы без кодирования?
 
-## Запуск демо
+## Запуск
+
+Демо на встроенных данных:
 
 ```bash
 python scripts/run_method.py --method catboost
+```
+
+Свои данные:
+
+```bash
+python scripts/run_method.py --method catboost --csv data/sample_table.csv --target target
 ```
 
 Демо пишет `runs/catboost/metrics.json`. Это проверка, что метод считается, не оценка качества на вашей задаче.
