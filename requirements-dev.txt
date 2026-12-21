@@ -1,0 +1,2 @@
+# Why this file exists: pinned check/test deps for my_ml.
+pytest==9.2.0

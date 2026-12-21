@@ -1,0 +1,21 @@
+# Why this file exists: keep venv, caches, demo artifacts and secrets out of git.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+catboost_info/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+runs/
+logs/
+out/
+data/raw/
+*.joblib
+*.pkl
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

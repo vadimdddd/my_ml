@@ -1,0 +1,12 @@
+# Why this file exists: package metadata so src/myml is importable.
+[project]
+name = "myml"
+version = "0.1.0"
+description = "Classical ML methods without neural networks, with agent-oriented method cards."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

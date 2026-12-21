@@ -1,0 +1,25 @@
+{
+  "comment": "Why this file exists: field list for catalog/methods.json so agents and check_repo.py read the same keys.",
+  "required_method_fields": [
+    "id",
+    "family",
+    "title",
+    "license",
+    "library",
+    "tasks",
+    "input_types",
+    "output",
+    "needs_labels",
+    "min_samples",
+    "interpretability",
+    "when",
+    "why",
+    "not_when",
+    "data",
+    "metrics",
+    "pitfalls",
+    "alternatives",
+    "neural_instead",
+    "questions"
+  ]
+}

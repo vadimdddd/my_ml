@@ -1,0 +1,13 @@
+# Why this file exists: pinned runtime deps for classical ML demos in my_ml.
+numpy==2.4.4
+pandas==3.0.3
+scikit-learn==1.8.0
+scipy==1.17.1
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+statsmodels==0.15.0
+opencv-python-headless==5.0.0.93
+scikit-image==0.26.0
+joblib==1.5.3
+PyYAML==6.0.3

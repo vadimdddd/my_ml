@@ -1,0 +1,2202 @@
+{
+  "methods": [
+    {
+      "id": "logistic_regression",
+      "family": "my_tabular",
+      "title": "Логистическая регрессия",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "probability",
+        "baseline"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_and_probability",
+      "needs_labels": true,
+      "min_samples": 50,
+      "interpretability": "high",
+      "when": "Нужен класс или вероятность по таблице, важны коэффициенты и быстрый baseline.",
+      "why": "Линейная граница, калибруемые вероятности, устойчива на малых выборках, легко объяснить бизнесу.",
+      "not_when": "Сильные нелинейности и взаимодействия без ручных признаков. Тогда бустинг.",
+      "data": "Числовые и категориальные столбцы, целевой класс. Пропуски заполнить. Категории кодировать.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "logloss",
+        "f1"
+      ],
+      "pitfalls": [
+        "Не масштабировать признаки.",
+        "Мультиколлинеарность раздувает коэффициенты.",
+        "Дисбаланс без class_weight."
+      ],
+      "alternatives": [
+        {
+          "id": "linear_regression",
+          "why": "Если цель непрерывная, не класс."
+        },
+        {
+          "id": "xgboost",
+          "why": "Если линейной границы мало и строк достаточно."
+        }
+      ],
+      "neural_instead": "Таблица с сырыми картинками или текстом внутри ячеек: сначала признаки, иначе my_containers.",
+      "questions": [
+        "Цель — класс или число?",
+        "Нужно ли объяснять вклад признаков?"
+      ]
+    },
+    {
+      "id": "linear_regression",
+      "family": "my_tabular",
+      "title": "Линейная регрессия",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_regression",
+        "baseline"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "number",
+      "needs_labels": true,
+      "min_samples": 30,
+      "interpretability": "high",
+      "when": "Непрерывная цель, почти линейная связь, нужна формула.",
+      "why": "Прозрачные коэффициенты, быстрый расчёт, понятный baseline до бустинга.",
+      "not_when": "Выбросы, нелинейность, много категорий высокой кардинальности без регуляризации.",
+      "data": "Таблица с числовой целью. Проверить линейность хотя бы по графикам остатков.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "pitfalls": [
+        "Выбросы тянут прямую.",
+        "Экстраполяция за диапазон обучения.",
+        "Категории без кодирования."
+      ],
+      "alternatives": [
+        {
+          "id": "ridge",
+          "why": "Много коррелирующих признаков."
+        },
+        {
+          "id": "hist_gradient_boosting",
+          "why": "Нелинейная зависимость."
+        }
+      ],
+      "neural_instead": "Прогноз по сырому видео или звуку без табличных признаков.",
+      "questions": [
+        "Цель непрерывная?",
+        "Нужна формула или только точность?"
+      ]
+    },
+    {
+      "id": "ridge",
+      "family": "my_tabular",
+      "title": "Ridge-регрессия",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "number",
+      "needs_labels": true,
+      "min_samples": 30,
+      "interpretability": "high",
+      "when": "Линейная регрессия, признаки коррелируют, все признаки нужно оставить.",
+      "why": "L2 сжимает коэффициенты и стабилизирует оценку при мультиколлинеарности.",
+      "not_when": "Нужен отбор признаков: тогда Lasso или Elastic Net.",
+      "data": "Как у линейной регрессии. Признаки масштабировать.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "pitfalls": [
+        "Забыть масштабирование.",
+        "Слишком большой alpha недообучает."
+      ],
+      "alternatives": [
+        {
+          "id": "lasso",
+          "why": "Нужны нулевые коэффициенты и отбор."
+        }
+      ],
+      "neural_instead": "Сырые изображения вместо таблицы.",
+      "questions": [
+        "Признаки сильно коррелируют?"
+      ]
+    },
+    {
+      "id": "lasso",
+      "family": "my_tabular",
+      "title": "Lasso-регрессия",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_regression",
+        "feature_selection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "number",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "high",
+      "when": "Линейная модель и нужно отбросить лишние признаки.",
+      "why": "L1 зануляет слабые коэффициенты и даёт короткий список факторов.",
+      "not_when": "Группа почти одинаковых признаков: Lasso оставит один случайный. Тогда Elastic Net.",
+      "data": "Масштабированная таблица, числовая цель.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "pitfalls": [
+        "Случайный выбор внутри коррелирующей группы.",
+        "Нестабильный отбор на малых данных."
+      ],
+      "alternatives": [
+        {
+          "id": "elastic_net",
+          "why": "Коррелирующие признаки нужно сохранить группой."
+        }
+      ],
+      "neural_instead": "Нужны нелинейные представления сырого сигнала.",
+      "questions": [
+        "Нужен короткий список признаков?"
+      ]
+    },
+    {
+      "id": "elastic_net",
+      "family": "my_tabular",
+      "title": "Elastic Net",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_regression",
+        "feature_selection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "number",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "high",
+      "when": "Нужны и сжатие, и отбор, признаки группами коррелируют.",
+      "why": "Смесь L1 и L2 устойчивее чистого Lasso на коррелирующих столбцах.",
+      "not_when": "Связь явно нелинейная.",
+      "data": "Масштабированная таблица.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "pitfalls": [
+        "Два гиперпараметра: alpha и l1_ratio.",
+        "Без масштаба штраф врёт."
+      ],
+      "alternatives": [
+        {
+          "id": "ridge",
+          "why": "Отбор не нужен, важна стабильность всех коэффициентов."
+        }
+      ],
+      "neural_instead": "Сырые неструктурированные входы.",
+      "questions": [
+        "Признаки идут коррелирующими группами?"
+      ]
+    },
+    {
+      "id": "knn",
+      "family": "my_tabular",
+      "title": "k ближайших соседей",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Мало признаков, локальная похожесть важнее глобальной формулы, выборка небольшая.",
+      "why": "Нет обучения весов: ответ по ближайшим объектам. Хорош как локальный baseline.",
+      "not_when": "Много признаков, разный масштаб, нужна скорость на больших таблицах.",
+      "data": "Обязательно масштабировать. Категории кодировать.",
+      "metrics": [
+        "accuracy",
+        "f1",
+        "mae"
+      ],
+      "pitfalls": [
+        "Проклятие размерности.",
+        "Медленный поиск без индекса.",
+        "Дисбаланс соседей."
+      ],
+      "alternatives": [
+        {
+          "id": "random_forest",
+          "why": "Больше признаков и нужна устойчивость."
+        }
+      ],
+      "neural_instead": "Поиск похожих картинок современным эмбеддингом — my_containers, DINOv2/SigLIP.",
+      "questions": [
+        "Объекты близки в пространстве признаков?"
+      ]
+    },
+    {
+      "id": "svm",
+      "family": "my_tabular",
+      "title": "Метод опорных векторов",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 50,
+      "interpretability": "low",
+      "when": "Средняя выборка, чёткая граница, признаки уже числовые.",
+      "why": "RBF-ядро ловит нелинейность без бустинга. На малых и средних данных часто силён.",
+      "not_when": "Сотни тысяч строк, нужна вероятность без калибровки, категории высокой кардинальности.",
+      "data": "Масштаб обязателен. Для вероятностей включать probability или калибровку.",
+      "metrics": [
+        "roc_auc",
+        "f1",
+        "mae"
+      ],
+      "pitfalls": [
+        "Без масштаба ядро ломается.",
+        "Медленно на больших n.",
+        "Слабая интерпретация."
+      ],
+      "alternatives": [
+        {
+          "id": "logistic_regression",
+          "why": "Нужны коэффициенты и скорость."
+        }
+      ],
+      "neural_instead": "Картинки и тексты большого объёма.",
+      "questions": [
+        "Выборка меньше десятков тысяч строк?"
+      ]
+    },
+    {
+      "id": "naive_bayes",
+      "family": "my_tabular",
+      "title": "Наивный Байес",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "text_classification",
+        "baseline"
+      ],
+      "input_types": [
+        "table",
+        "text_counts"
+      ],
+      "output": "class_and_probability",
+      "needs_labels": true,
+      "min_samples": 30,
+      "interpretability": "medium",
+      "when": "Очень быстрый baseline, счётчики, текст после мешка слов.",
+      "why": "Считается мгновенно, мало данных, вероятности по условной независимости.",
+      "not_when": "Признаки сильно зависят друг от друга и нужна точная граница.",
+      "data": "Для GaussianNB — числовые столбцы. Для текста — счётчики или TF-IDF.",
+      "metrics": [
+        "accuracy",
+        "f1",
+        "logloss"
+      ],
+      "pitfalls": [
+        "Нулевые частоты без сглаживания.",
+        "Плохая калибровка вероятностей."
+      ],
+      "alternatives": [
+        {
+          "id": "tfidf_linear",
+          "why": "Текст, нужна более сильная линейная модель."
+        }
+      ],
+      "neural_instead": "Сложный смысл текста, сарказм, длинный контекст.",
+      "questions": [
+        "Нужен самый быстрый baseline?"
+      ]
+    },
+    {
+      "id": "decision_tree",
+      "family": "my_tabular",
+      "title": "Решающее дерево",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression",
+        "rules"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "high",
+      "when": "Нужны правила вида если-то, смешанные типы, нелинейные пороги.",
+      "why": "Дерево читается человеком и само находит пороги.",
+      "not_when": "Нужна стабильность: одно дерево легко переобучается. Тогда лес или бустинг.",
+      "data": "Пропуски обработать. Категории можно кодировать или оставить для реализаций с native category.",
+      "metrics": [
+        "f1",
+        "roc_auc",
+        "mae"
+      ],
+      "pitfalls": [
+        "Глубокое дерево запоминает шум.",
+        "Нестабильность к малым сдвигам данных."
+      ],
+      "alternatives": [
+        {
+          "id": "random_forest",
+          "why": "Нужна точность, правила можно ослабить."
+        }
+      ],
+      "neural_instead": "Сырые пиксели.",
+      "questions": [
+        "Нужно показать правила решения?"
+      ]
+    },
+    {
+      "id": "random_forest",
+      "family": "my_tabular",
+      "title": "Случайный лес",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 80,
+      "interpretability": "medium",
+      "when": "Таблица, нелинейность, мало настройки, нужна устойчивая модель.",
+      "why": "Ансамбль деревьев снижает переобучение одного дерева и почти не требует масштаба.",
+      "not_when": "Нужна максимальная точность на больших таблицах: чаще выигрывает бустинг.",
+      "data": "Таблица. Категории кодировать для sklearn RandomForest.",
+      "metrics": [
+        "roc_auc",
+        "f1",
+        "mae"
+      ],
+      "pitfalls": [
+        "Важность признаков смещена к высокой кардинальности.",
+        "Большой лес тяжёлый в проде."
+      ],
+      "alternatives": [
+        {
+          "id": "xgboost",
+          "why": "Нужна более высокая точность и контроль регуляризации."
+        }
+      ],
+      "neural_instead": "Сырые изображения.",
+      "questions": [
+        "Можно ли пожертвовать чуть точности ради простоты?"
+      ]
+    },
+    {
+      "id": "extra_trees",
+      "family": "my_tabular",
+      "title": "Extremely Randomized Trees",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 80,
+      "interpretability": "medium",
+      "when": "Как лес, но нужна ещё большая случайность порогов и скорость.",
+      "why": "Случайные пороги часто быстрее леса и иногда лучше обобщают шумные таблицы.",
+      "not_when": "Нужна максимальная точность бустинга.",
+      "data": "Как у случайного леса.",
+      "metrics": [
+        "roc_auc",
+        "f1",
+        "mae"
+      ],
+      "pitfalls": [
+        "Слишком случайные пороги на очень малых выборках."
+      ],
+      "alternatives": [
+        {
+          "id": "random_forest",
+          "why": "Нужна более привычная важность и стабильность."
+        }
+      ],
+      "neural_instead": "Сырые картинки.",
+      "questions": [
+        "Лес уже пробовали?"
+      ]
+    },
+    {
+      "id": "hist_gradient_boosting",
+      "family": "my_tabular",
+      "title": "HistGradientBoosting",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_or_number",
+      "needs_labels": true,
+      "min_samples": 100,
+      "interpretability": "medium",
+      "when": "Бустинг без внешних пакетов, есть пропуски, таблица средняя или большая.",
+      "why": "Гистограммный бустинг sklearn сам держит NaN и обычно сильнее леса.",
+      "not_when": "Много категорий высокой кардинальности: CatBoost удобнее.",
+      "data": "Числовая таблица. Категории кодировать или перейти на CatBoost/LightGBM.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "mae"
+      ],
+      "pitfalls": [
+        "Переобучение при большой глубине и малом learning_rate без early stopping."
+      ],
+      "alternatives": [
+        {
+          "id": "lightgbm",
+          "why": "Нужна скорость на очень больших таблицах."
+        }
+      ],
+      "neural_instead": "Сырые неструктурированные входы.",
+      "questions": [
+        "Можно ли остаться только на sklearn?"
+      ]
+    },
+    {
+      "id": "xgboost",
+      "family": "my_tabular",
+      "title": "XGBoost",
+      "license": "Apache-2.0",
+      "library": "xgboost",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression",
+        "ranking"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_probability_or_number",
+      "needs_labels": true,
+      "min_samples": 150,
+      "interpretability": "medium",
+      "when": "Табличная классификация или регрессия, нужна сильная точность и контроль регуляризации.",
+      "why": "Градиентный бустинг деревьев обычно лучший классический метод на таблицах.",
+      "not_when": "Очень мало строк, нужна полностью прозрачная формула, категории сверхвысокой кардинальности без кодирования.",
+      "data": "Таблица. Категории кодировать. Для дисбаланса задать scale_pos_weight.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "mae",
+        "rmse"
+      ],
+      "pitfalls": [
+        "Утечка целевой переменной в признаки.",
+        "Случайный split на временных данных.",
+        "Переобучение без early stopping."
+      ],
+      "alternatives": [
+        {
+          "id": "lightgbm",
+          "why": "Больше строк и категорий, нужна скорость."
+        },
+        {
+          "id": "catboost",
+          "why": "Много сырых категорий."
+        },
+        {
+          "id": "logistic_regression",
+          "why": "Нужны коэффициенты и baseline."
+        }
+      ],
+      "neural_instead": "Если вход — сырое изображение, звук или свободный текст без ручных признаков.",
+      "questions": [
+        "Данные табличные?",
+        "Есть ли время в строках?",
+        "Какая метрика важнее accuracy?"
+      ]
+    },
+    {
+      "id": "lightgbm",
+      "family": "my_tabular",
+      "title": "LightGBM",
+      "license": "MIT",
+      "library": "lightgbm",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression",
+        "ranking"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_probability_or_number",
+      "needs_labels": true,
+      "min_samples": 200,
+      "interpretability": "medium",
+      "when": "Большая таблица, категории, нужна скорость обучения.",
+      "why": "Листовой рост и гистограммы быстрее многих бустингов на больших данных.",
+      "not_when": "Очень маленькая выборка: легко переобучается.",
+      "data": "Таблица. Категории можно отдать как category dtype.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "mae"
+      ],
+      "pitfalls": [
+        "Малые данные и глубокие листья.",
+        "Категории с редкими уровнями."
+      ],
+      "alternatives": [
+        {
+          "id": "xgboost",
+          "why": "Нужна более консервативная регуляризация."
+        }
+      ],
+      "neural_instead": "Сырые картинки и тексты.",
+      "questions": [
+        "Строк десятки тысяч и больше?"
+      ]
+    },
+    {
+      "id": "catboost",
+      "family": "my_tabular",
+      "title": "CatBoost",
+      "license": "Apache-2.0",
+      "library": "catboost",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "class_probability_or_number",
+      "needs_labels": true,
+      "min_samples": 150,
+      "interpretability": "medium",
+      "when": "В таблице много категориальных столбцов, не хочется вручную кодировать.",
+      "why": "Нативная обработка категорий и ordered boosting снижают утечку target encoding.",
+      "not_when": "Все признаки числовые и критична скорость обучения LightGBM.",
+      "data": "Таблица со строковыми категориями. Указать cat_features.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "mae"
+      ],
+      "pitfalls": [
+        "Забыть передать cat_features.",
+        "Слишком много итераций без od/early stopping."
+      ],
+      "alternatives": [
+        {
+          "id": "xgboost",
+          "why": "Категории уже закодированы, нужен привычный стек."
+        }
+      ],
+      "neural_instead": "Сырой текст или изображение в ячейке.",
+      "questions": [
+        "Есть ли категориальные столбцы без кодирования?"
+      ]
+    },
+    {
+      "id": "gaussian_process",
+      "family": "my_tabular",
+      "title": "Гауссовский процесс",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "tabular_classification",
+        "tabular_regression",
+        "uncertainty"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "number_with_uncertainty",
+      "needs_labels": true,
+      "min_samples": 20,
+      "interpretability": "medium",
+      "when": "Мало строк, дорогой эксперимент, нужна оценка неопределённости.",
+      "why": "Даёт не только прогноз, но и дисперсию. Удобен для активного выбора следующей точки.",
+      "not_when": "Тысячи строк: кубическая сложность.",
+      "data": "Небольшая числовая таблица, масштаб обязателен.",
+      "metrics": [
+        "mae",
+        "nll",
+        "roc_auc"
+      ],
+      "pitfalls": [
+        "Плохое ядро.",
+        "Медленный fit.",
+        "Категории нужно кодировать отдельно."
+      ],
+      "alternatives": [
+        {
+          "id": "ridge",
+          "why": "Неопределённость не нужна, строк больше."
+        }
+      ],
+      "neural_instead": "Большие выборки и сырые сигналы.",
+      "questions": [
+        "Строк меньше нескольких сотен?",
+        "Нужна неопределённость?"
+      ]
+    },
+    {
+      "id": "seasonal_naive",
+      "family": "my_timeseries",
+      "title": "Сезонный наивный прогноз",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "forecast",
+        "baseline"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 24,
+      "interpretability": "high",
+      "when": "Есть сезонность, нужен baseline до сложных моделей.",
+      "why": "Прогноз равен значению прошлого сезона. Если сложная модель его не бьёт, она бесполезна.",
+      "not_when": "Нет повторяющегося сезона или ряд рваный.",
+      "data": "Равномерный ряд и известный период: 7, 12, 24.",
+      "metrics": [
+        "mae",
+        "smape",
+        "mase"
+      ],
+      "pitfalls": [
+        "Сравнивать модели без этого baseline.",
+        "Неверный период сезона."
+      ],
+      "alternatives": [
+        {
+          "id": "holt_winters",
+          "why": "Нужны тренд и сезон вместе."
+        }
+      ],
+      "neural_instead": "Сотни рядов и сложные внешние факторы при большом бюджете — всё равно сначала этот baseline.",
+      "questions": [
+        "Есть ли явный сезон?"
+      ]
+    },
+    {
+      "id": "holt_winters",
+      "family": "my_timeseries",
+      "title": "Хольт-Уинтерс",
+      "license": "BSD-3-Clause",
+      "library": "statsmodels",
+      "tasks": [
+        "forecast"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 36,
+      "interpretability": "high",
+      "when": "Один ряд, тренд и сезон, нужна понятная модель без признаков.",
+      "why": "Экспоненциальное сглаживание уровня, тренда и сезона. Хороший рабочий метод для одного ряда.",
+      "not_when": "Много внешних регрессоров или прерывистый спрос.",
+      "data": "Регулярный ряд без дыр, длина хотя бы два-три сезона.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "mase"
+      ],
+      "pitfalls": [
+        "Дыры в календаре.",
+        "Мультипликативный сезон при нулях."
+      ],
+      "alternatives": [
+        {
+          "id": "arima",
+          "why": "Нужна автокорреляция остатков и диагностика ARIMA."
+        }
+      ],
+      "neural_instead": "Тысячи связанных рядов с картинками и текстами.",
+      "questions": [
+        "Один ряд или много?",
+        "Есть сезон и тренд?"
+      ]
+    },
+    {
+      "id": "arima",
+      "family": "my_timeseries",
+      "title": "ARIMA / SARIMA",
+      "license": "BSD-3-Clause",
+      "library": "statsmodels",
+      "tasks": [
+        "forecast"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Один ряд, автокорреляция, сезон, нужна классическая диагностика.",
+      "why": "Моделирует авторегрессию, разности и скользящее среднее. SARIMA добавляет сезон.",
+      "not_when": "Прерывистый спрос с нулями или много рядов с общими признаками.",
+      "data": "Стационаризовать ряд, проверить ACF/PACF, задать сезон.",
+      "metrics": [
+        "mae",
+        "rmse",
+        "aic"
+      ],
+      "pitfalls": [
+        "Не проверить стационарность.",
+        "Слишком высокий порядок.",
+        "Утечка будущего в тест."
+      ],
+      "alternatives": [
+        {
+          "id": "theta",
+          "why": "Нужен устойчивый метод соревнований без долгого подбора."
+        }
+      ],
+      "neural_instead": "Очень длинные ряды с нелинейными режимами и большим бюджетом.",
+      "questions": [
+        "Ряд один?",
+        "Нужна интерпретируемая диагностика?"
+      ]
+    },
+    {
+      "id": "theta",
+      "family": "my_timeseries",
+      "title": "Theta-метод",
+      "license": "BSD-3-Clause",
+      "library": "statsmodels",
+      "tasks": [
+        "forecast"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 24,
+      "interpretability": "medium",
+      "when": "Нужен сильный простой прогноз одного ряда, особенно месячного.",
+      "why": "Метод соревнований M3: декомпозиция и сглаживание, мало ручной настройки.",
+      "not_when": "Нужны внешние регрессоры.",
+      "data": "Регулярный ряд и период.",
+      "metrics": [
+        "mae",
+        "smape",
+        "mase"
+      ],
+      "pitfalls": [
+        "Игнорировать сезон.",
+        "Сравнивать на одном коротком хвосте."
+      ],
+      "alternatives": [
+        {
+          "id": "holt_winters",
+          "why": "Нужна явная модель тренда и сезона."
+        }
+      ],
+      "neural_instead": "Глобальная модель на тысячах рядов.",
+      "questions": [
+        "Нужен сильный метод без долгого подбора порядка?"
+      ]
+    },
+    {
+      "id": "croston",
+      "family": "my_timeseries",
+      "title": "Кростон",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "forecast",
+        "intermittent_demand"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "future_rate",
+      "needs_labels": true,
+      "min_samples": 30,
+      "interpretability": "high",
+      "when": "Спрос прерывистый: много нулей, редкие ненулевые продажи или заявки.",
+      "why": "Отдельно оценивает размер события и интервал между событиями.",
+      "not_when": "Ряд плотный, почти без нулей.",
+      "data": "Ряд спроса с нулями и редкими положительными значениями.",
+      "metrics": [
+        "mae",
+        "mase"
+      ],
+      "pitfalls": [
+        "Применять ARIMA к ряду из нулей.",
+        "Оценивать качество обычным MAPE."
+      ],
+      "alternatives": [
+        {
+          "id": "seasonal_naive",
+          "why": "Нули редки, есть обычный сезон."
+        }
+      ],
+      "neural_instead": "Не требуется: сначала классика прерывистого спроса.",
+      "questions": [
+        "Много ли нулей в ряде?"
+      ]
+    },
+    {
+      "id": "lag_boosting",
+      "family": "my_timeseries",
+      "title": "Бустинг на лагах",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "forecast",
+        "tabular_from_series"
+      ],
+      "input_types": [
+        "series",
+        "table"
+      ],
+      "output": "future_values",
+      "needs_labels": true,
+      "min_samples": 60,
+      "interpretability": "medium",
+      "when": "Есть календарные признаки, лаги, несколько рядов, табличный бустинг уместен.",
+      "why": "Ряд превращается в таблицу лагов и признаков, дальше работает градиентный бустинг.",
+      "not_when": "Один короткий ряд без признаков: классика сглаживания проще и честнее.",
+      "data": "Лаги, календарь, внешние факторы. Split только по времени.",
+      "metrics": [
+        "mae",
+        "rmse"
+      ],
+      "pitfalls": [
+        "Случайный shuffle.",
+        "Лаги из будущего.",
+        "Нет baseline seasonal naive."
+      ],
+      "alternatives": [
+        {
+          "id": "arima",
+          "why": "Один ряд без внешних признаков."
+        }
+      ],
+      "neural_instead": "Сырые последовательности без табличных лагов и большой бюджет.",
+      "questions": [
+        "Есть внешние признаки кроме самого ряда?"
+      ]
+    },
+    {
+      "id": "isolation_forest",
+      "family": "my_anomaly",
+      "title": "Isolation Forest",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "anomaly_detection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "anomaly_score",
+      "needs_labels": false,
+      "min_samples": 80,
+      "interpretability": "low",
+      "when": "Табличные аномалии, разметки почти нет, нужна быстрая модель.",
+      "why": "Редкие точки изолируются короткими случайными разрезами. Хороший default для таблиц.",
+      "not_when": "Аномалия — коллективный сдвиг режима, а не отдельные точки.",
+      "data": "Числовая таблица. Масштаб желателен, категории кодировать.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc",
+        "precision_at_k"
+      ],
+      "pitfalls": [
+        "Оценивать accuracy.",
+        "Подбирать contamination по тесту.",
+        "Считать любой редкий класс аномалией без проверки."
+      ],
+      "alternatives": [
+        {
+          "id": "local_outlier_factor",
+          "why": "Аномалии локальные, плотность разная."
+        }
+      ],
+      "neural_instead": "Аномалии на изображениях MVTec-типа: смотри my_containers, Anomalib/PatchCore.",
+      "questions": [
+        "Есть ли разметка аномалий?",
+        "Аномалия точечная или смена режима?"
+      ]
+    },
+    {
+      "id": "one_class_svm",
+      "family": "my_anomaly",
+      "title": "One-Class SVM",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "anomaly_detection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "anomaly_score",
+      "needs_labels": false,
+      "min_samples": 50,
+      "interpretability": "low",
+      "when": "Есть чистая норма, выборка небольшая, граница вокруг нормы.",
+      "why": "Учит оболочку нормальных точек. Удобен, когда аномалий в обучении нет.",
+      "not_when": "Большие таблицы: обучение тяжёлое.",
+      "data": "Почти только нормальные объекты, масштаб обязателен.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc"
+      ],
+      "pitfalls": [
+        "Учить на смеси с аномалиями.",
+        "Забыть масштаб."
+      ],
+      "alternatives": [
+        {
+          "id": "isolation_forest",
+          "why": "Выборка больше и нужна скорость."
+        }
+      ],
+      "neural_instead": "Картинки дефектов.",
+      "questions": [
+        "Обучение только на норме?"
+      ]
+    },
+    {
+      "id": "local_outlier_factor",
+      "family": "my_anomaly",
+      "title": "Local Outlier Factor",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "anomaly_detection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "anomaly_score",
+      "needs_labels": false,
+      "min_samples": 50,
+      "interpretability": "medium",
+      "when": "Кластеры разной плотности, аномалия локальная.",
+      "why": "Сравнивает плотность точки с плотностью соседей, а не с глобальным облаком.",
+      "not_when": "Нужен скоринг новых точек в потоке без пересчёта: базовый LOF для этого неудобен.",
+      "data": "Масштабированная таблица.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc"
+      ],
+      "pitfalls": [
+        "Неверный n_neighbors.",
+        "Разный масштаб признаков."
+      ],
+      "alternatives": [
+        {
+          "id": "isolation_forest",
+          "why": "Нужен простой скоринг новых объектов."
+        }
+      ],
+      "neural_instead": "Визуальные аномалии.",
+      "questions": [
+        "Плотность кластеров разная?"
+      ]
+    },
+    {
+      "id": "elliptic_envelope",
+      "family": "my_anomaly",
+      "title": "Elliptic Envelope",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "anomaly_detection"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "anomaly_score",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Норма похожа на один гауссов эллипсоид, признаков немного.",
+      "why": "Робастная ковариация строит эллипс нормальных точек.",
+      "not_when": "Несколько кластеров нормы или тяжёлые хвосты.",
+      "data": "Числовые признаки, желательно близкие к унимодальным.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc"
+      ],
+      "pitfalls": [
+        "Мультимодальная норма.",
+        "Высокая размерность."
+      ],
+      "alternatives": [
+        {
+          "id": "gaussian_mixture",
+          "why": "Норма состоит из нескольких облаков, но это уже кластеризация."
+        }
+      ],
+      "neural_instead": "Сложные визуальные паттерны.",
+      "questions": [
+        "Норма одно облако?"
+      ]
+    },
+    {
+      "id": "pca_residual",
+      "family": "my_anomaly",
+      "title": "PCA-остаток",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "anomaly_detection"
+      ],
+      "input_types": [
+        "table",
+        "spectrum"
+      ],
+      "output": "anomaly_score",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Норма лежит в низкоразмерном подпространстве: датчики, спектры.",
+      "why": "Аномалия плохо восстанавливается PCA и даёт большой остаток.",
+      "not_when": "Норма нелинейная и низкоранговой структуры нет.",
+      "data": "Нормальные объекты для обучения PCA, масштаб.",
+      "metrics": [
+        "roc_auc",
+        "pr_auc"
+      ],
+      "pitfalls": [
+        "Учить PCA на смеси с авариями.",
+        "Слишком много компонент."
+      ],
+      "alternatives": [
+        {
+          "id": "isolation_forest",
+          "why": "Нет линейной структуры."
+        }
+      ],
+      "neural_instead": "Автоэнкодер имеет смысл только если линейный остаток уже не работает и данных много.",
+      "questions": [
+        "Датчики коррелируют и норма низкоразмерна?"
+      ]
+    },
+    {
+      "id": "ewma_chart",
+      "family": "my_anomaly",
+      "title": "Карта EWMA",
+      "license": "BSD-3-Clause",
+      "library": "numpy",
+      "tasks": [
+        "anomaly_detection",
+        "process_control"
+      ],
+      "input_types": [
+        "series"
+      ],
+      "output": "alarm",
+      "needs_labels": false,
+      "min_samples": 30,
+      "interpretability": "high",
+      "when": "Поток измерений процесса, нужен простой сигнал о сдвиге среднего.",
+      "why": "Экспоненциальное среднее ловит устойчивый сдвиг лучше одиночного порога.",
+      "not_when": "Многомерная таблица без времени.",
+      "data": "Упорядоченный ряд, участок стабильной нормы.",
+      "metrics": [
+        "delay",
+        "false_alarm_rate"
+      ],
+      "pitfalls": [
+        "Нет разметки нормы.",
+        "Сезон принимают за аварию."
+      ],
+      "alternatives": [
+        {
+          "id": "seasonal_naive",
+          "why": "Сначала учесть сезон, потом порог остатка."
+        }
+      ],
+      "neural_instead": "Не нужен для простой карты контроля.",
+      "questions": [
+        "Это поток во времени?"
+      ]
+    },
+    {
+      "id": "kmeans",
+      "family": "my_clustering",
+      "title": "k-средних",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_id",
+      "needs_labels": false,
+      "min_samples": 30,
+      "interpretability": "medium",
+      "when": "Кластеры примерно шаровые, число групп можно задать.",
+      "why": "Быстрый и понятный метод сегментации клиентов, датчиков, SKU.",
+      "not_when": "Кластеры вытянутые, разной плотности, много шума.",
+      "data": "Масштаб обязателен. Категории кодировать.",
+      "metrics": [
+        "silhouette",
+        "davies_bouldin"
+      ],
+      "pitfalls": [
+        "Неверный k.",
+        "Разный масштаб.",
+        "Интерпретировать кластер как истину без проверки."
+      ],
+      "alternatives": [
+        {
+          "id": "gaussian_mixture",
+          "why": "Нужны мягкие вероятности принадлежности."
+        }
+      ],
+      "neural_instead": "Кластеризация картинок по сырым пикселям.",
+      "questions": [
+        "Можно ли задать число групп?"
+      ]
+    },
+    {
+      "id": "dbscan",
+      "family": "my_clustering",
+      "title": "DBSCAN",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering",
+        "noise"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_id",
+      "needs_labels": false,
+      "min_samples": 30,
+      "interpretability": "medium",
+      "when": "Кластеры произвольной формы, есть шум, число групп заранее неизвестно.",
+      "why": "Растит кластер по плотности и помечает редкие точки как шум.",
+      "not_when": "Плотность кластеров сильно разная.",
+      "data": "Масштаб и осмысленный eps.",
+      "metrics": [
+        "silhouette",
+        "n_noise"
+      ],
+      "pitfalls": [
+        "Один eps на разную плотность.",
+        "Высокая размерность."
+      ],
+      "alternatives": [
+        {
+          "id": "kmeans",
+          "why": "Кластеры шаровые и k известен."
+        }
+      ],
+      "neural_instead": "Сегментация изображений.",
+      "questions": [
+        "Есть шум и сложная форма?"
+      ]
+    },
+    {
+      "id": "agglomerative",
+      "family": "my_clustering",
+      "title": "Иерархическая кластеризация",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering",
+        "hierarchy"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_id",
+      "needs_labels": false,
+      "min_samples": 20,
+      "interpretability": "high",
+      "when": "Нужно дерево слияния и можно выбрать уровень разреза.",
+      "why": "Дендрограмма показывает, как группы объединяются.",
+      "not_when": "Десятки тысяч объектов: матрица расстояний тяжёлая.",
+      "data": "Масштаб, выбор linkage.",
+      "metrics": [
+        "silhouette"
+      ],
+      "pitfalls": [
+        "Ward на неевклидовых признаках.",
+        "Большое n."
+      ],
+      "alternatives": [
+        {
+          "id": "kmeans",
+          "why": "Большая выборка и плоские кластеры."
+        }
+      ],
+      "neural_instead": "Иерархия картинок.",
+      "questions": [
+        "Нужна дендрограмма?"
+      ]
+    },
+    {
+      "id": "gaussian_mixture",
+      "family": "my_clustering",
+      "title": "Смесь гауссиан",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering",
+        "density"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_probability",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Кластеры эллиптические, нужна вероятность принадлежности.",
+      "why": "Мягкая кластеризация и оценка плотности.",
+      "not_when": "Форма кластеров далека от эллипса.",
+      "data": "Масштаб, выбор числа компонент по BIC.",
+      "metrics": [
+        "bic",
+        "silhouette"
+      ],
+      "pitfalls": [
+        "Вырожденная ковариация.",
+        "Локальный максимум."
+      ],
+      "alternatives": [
+        {
+          "id": "kmeans",
+          "why": "Достаточно жёсткой метки."
+        }
+      ],
+      "neural_instead": "Сложные многообразия картинок.",
+      "questions": [
+        "Нужна вероятность кластера?"
+      ]
+    },
+    {
+      "id": "birch",
+      "family": "my_clustering",
+      "title": "BIRCH",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "clustering"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "cluster_id",
+      "needs_labels": false,
+      "min_samples": 200,
+      "interpretability": "low",
+      "when": "Большая таблица, кластеры шаровые, память ограничена.",
+      "why": "Строит компактное дерево признаков и кластеризует сжатое представление.",
+      "not_when": "Сложная форма кластеров.",
+      "data": "Большая числовая таблица, масштаб.",
+      "metrics": [
+        "silhouette"
+      ],
+      "pitfalls": [
+        "Порог threshold не с той шкалой."
+      ],
+      "alternatives": [
+        {
+          "id": "kmeans",
+          "why": "Выборка небольшая."
+        }
+      ],
+      "neural_instead": "Большие коллекции изображений.",
+      "questions": [
+        "Объектов очень много?"
+      ]
+    },
+    {
+      "id": "tfidf_linear",
+      "family": "my_nlp",
+      "title": "TF-IDF + линейный классификатор",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "text_classification"
+      ],
+      "input_types": [
+        "text"
+      ],
+      "output": "class",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Классификация коротких и средних текстов, есть разметка, нужен сильный классический baseline.",
+      "why": "TF-IDF ловит характерные слова, линейная модель быстро учится и часто близка к тяжёлым сетям на узких темах.",
+      "not_when": "Нужен глубокий смысл, перефраз, длинный контекст.",
+      "data": "Тексты и метки. Имеет смысл чистить шаблоны, но не выкидывать все служебные слова вслепую.",
+      "metrics": [
+        "f1",
+        "roc_auc",
+        "accuracy"
+      ],
+      "pitfalls": [
+        "Утечка одинаковых шаблонов в train и test.",
+        "Стоп-слова, которые несут класс."
+      ],
+      "alternatives": [
+        {
+          "id": "char_ngram",
+          "why": "Опечатки, морфология, короткие строки."
+        }
+      ],
+      "neural_instead": "Свободный вопрос по документу, перевод, сложный смысл: это уже не этот репозиторий.",
+      "questions": [
+        "Тексты короткие?",
+        "Классы держатся на словаре темы?"
+      ]
+    },
+    {
+      "id": "char_ngram",
+      "family": "my_nlp",
+      "title": "Символьные n-граммы",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "text_classification"
+      ],
+      "input_types": [
+        "text"
+      ],
+      "output": "class",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "low",
+      "when": "Опечатки, артикулы, языки с богатой морфологией, короткие строки.",
+      "why": "Символьные куски устойчивее слов, если написание плавает.",
+      "not_when": "Нужна интерпретация по словам.",
+      "data": "Строки и метки.",
+      "metrics": [
+        "f1",
+        "accuracy"
+      ],
+      "pitfalls": [
+        "Слишком длинные n-граммы на малых данных."
+      ],
+      "alternatives": [
+        {
+          "id": "tfidf_linear",
+          "why": "Важны целые слова и объяснение."
+        }
+      ],
+      "neural_instead": "Длинные документы со сложным смыслом.",
+      "questions": [
+        "Много опечаток или артикулов?"
+      ]
+    },
+    {
+      "id": "bm25",
+      "family": "my_nlp",
+      "title": "BM25",
+      "license": "BSD-3-Clause",
+      "library": "custom",
+      "tasks": [
+        "search",
+        "ranking"
+      ],
+      "input_types": [
+        "text"
+      ],
+      "output": "ranked_list",
+      "needs_labels": false,
+      "min_samples": 1,
+      "interpretability": "high",
+      "when": "Поиск по коллекции документов или заявок, нужен лексический рейтинг.",
+      "why": "Классический IR-ранкер: редкие слова запроса весят больше, длина документа учитывается.",
+      "not_when": "Запрос и документ говорят об одном разными словами.",
+      "data": "Корпус текстов и строка запроса.",
+      "metrics": [
+        "ndcg",
+        "mrr",
+        "recall_at_k"
+      ],
+      "pitfalls": [
+        "Искать смысловые синонимы лексическим методом.",
+        "Не нормализовать регистр."
+      ],
+      "alternatives": [
+        {
+          "id": "tfidf_linear",
+          "why": "Нужна классификация, не поиск."
+        }
+      ],
+      "neural_instead": "Семантический поиск по смыслу: эмбеддинги из my_containers, если лексики мало.",
+      "questions": [
+        "Поиск по словам или по смыслу?"
+      ]
+    },
+    {
+      "id": "lda",
+      "family": "my_nlp",
+      "title": "LDA",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "topic_modeling"
+      ],
+      "input_types": [
+        "text"
+      ],
+      "output": "topics",
+      "needs_labels": false,
+      "min_samples": 50,
+      "interpretability": "medium",
+      "when": "Нужны темы коллекции без разметки.",
+      "why": "Вероятностная смесь тем по словам. Удобно для обзора корпуса.",
+      "not_when": "Мало документов или нужны жёсткие классы.",
+      "data": "Много документов, словарь после простой очистки.",
+      "metrics": [
+        "coherence_manual",
+        "perplexity"
+      ],
+      "pitfalls": [
+        "Слишком много тем.",
+        "Интерпретировать тему без чтения топ-слов."
+      ],
+      "alternatives": [
+        {
+          "id": "nmf_topics",
+          "why": "Нужны более жёсткие, разреженные темы."
+        }
+      ],
+      "neural_instead": "Тема как свободное резюме документа.",
+      "questions": [
+        "Разметки нет, нужен обзор тем?"
+      ]
+    },
+    {
+      "id": "nmf_topics",
+      "family": "my_nlp",
+      "title": "NMF для тем",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "topic_modeling"
+      ],
+      "input_types": [
+        "text"
+      ],
+      "output": "topics",
+      "needs_labels": false,
+      "min_samples": 40,
+      "interpretability": "medium",
+      "when": "Темы по TF-IDF, нужна разреженность и простая линейная модель.",
+      "why": "NMF раскладывает матрицу TF-IDF на темы и веса документов.",
+      "not_when": "Нужна вероятностная генеративная модель LDA.",
+      "data": "TF-IDF документов.",
+      "metrics": [
+        "reconstruction_error"
+      ],
+      "pitfalls": [
+        "Отрицательные значения во входе.",
+        "Сходимость."
+      ],
+      "alternatives": [
+        {
+          "id": "lda",
+          "why": "Нужны вероятности тем."
+        }
+      ],
+      "neural_instead": "Свободное резюме.",
+      "questions": [
+        "Темы по TF-IDF достаточны?"
+      ]
+    },
+    {
+      "id": "template_match",
+      "family": "my_cv",
+      "title": "Сопоставление шаблона",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "detection",
+        "localization"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "location",
+      "needs_labels": false,
+      "min_samples": 1,
+      "interpretability": "high",
+      "when": "Объект почти не меняет вид, масштаб и поворот, сцена контролируемая.",
+      "why": "Прямое сравнение фрагмента с эталоном. Быстро на линии, где деталь всегда одинаковая.",
+      "not_when": "Меняется ракурс, свет, масштаб, окклюзия.",
+      "data": "Эталонный кроп и кадр.",
+      "metrics": [
+        "score",
+        "iou_if_labeled"
+      ],
+      "pitfalls": [
+        "Шаблон с другого освещения.",
+        "Несколько похожих мест."
+      ],
+      "alternatives": [
+        {
+          "id": "orb_match",
+          "why": "Есть небольшой поворот и сдвиг масштаба."
+        }
+      ],
+      "neural_instead": "Произвольные объекты на фото: my_containers, детекторы.",
+      "questions": [
+        "Объект всегда выглядит одинаково?"
+      ]
+    },
+    {
+      "id": "hog_svm",
+      "family": "my_cv",
+      "title": "HOG + SVM",
+      "license": "BSD-3-Clause / Apache-2.0",
+      "library": "scikit-image + scikit-learn",
+      "tasks": [
+        "image_classification",
+        "sliding_window"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "class",
+      "needs_labels": true,
+      "min_samples": 40,
+      "interpretability": "low",
+      "when": "Простые классы кадров или окон, мало данных, контролируемый фон.",
+      "why": "HOG описывает форму градиентами, SVM разделяет классы. Классика до CNN.",
+      "not_when": "Сложные сцены, много классов, сильная вариативность.",
+      "data": "Кадры одного размера или окна, метки.",
+      "metrics": [
+        "accuracy",
+        "f1"
+      ],
+      "pitfalls": [
+        "Разный масштаб объекта.",
+        "Фон доминирует над объектом."
+      ],
+      "alternatives": [
+        {
+          "id": "color_hist",
+          "why": "Класс определяется цветом, не формой."
+        }
+      ],
+      "neural_instead": "Современная классификация фото: my_containers, timm.",
+      "questions": [
+        "Фон простой?",
+        "Классов мало?"
+      ]
+    },
+    {
+      "id": "orb_match",
+      "family": "my_cv",
+      "title": "ORB-сопоставление",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "image_match",
+        "alignment"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "matches",
+      "needs_labels": false,
+      "min_samples": 1,
+      "interpretability": "medium",
+      "when": "Нужно узнать тот же объект или выровнять кадр при небольшом повороте.",
+      "why": "ORB даёт быстрые бинарные точки и дескрипторы без нейросети.",
+      "not_when": "Слабая текстура, сильная смена вида.",
+      "data": "Два изображения с углами и текстурой.",
+      "metrics": [
+        "n_matches",
+        "inlier_ratio"
+      ],
+      "pitfalls": [
+        "Гладкие поверхности без углов.",
+        "Повторяющийся узор."
+      ],
+      "alternatives": [
+        {
+          "id": "template_match",
+          "why": "Нет поворота, объект как штамп."
+        }
+      ],
+      "neural_instead": "Сопоставление сложных сцен: SuperPoint в my_containers не входит из-за лицензии весов; для сложных сцен смотри разрешённые детекторы.",
+      "questions": [
+        "На объекте есть углы и текстура?"
+      ]
+    },
+    {
+      "id": "color_hist",
+      "family": "my_cv",
+      "title": "Цветовая гистограмма",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "image_classification",
+        "search"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "class_or_similarity",
+      "needs_labels": true,
+      "min_samples": 20,
+      "interpretability": "medium",
+      "when": "Класс или похожесть определяются цветом, не геометрией.",
+      "why": "Гистограмма устойчива к сдвигу объекта и считается мгновенно.",
+      "not_when": "Классы отличаются формой, а цвет одинаковый.",
+      "data": "Кадры и метки либо эталон для сравнения гистограмм.",
+      "metrics": [
+        "accuracy",
+        "f1"
+      ],
+      "pitfalls": [
+        "Смена баланса белого.",
+        "Фон того же цвета."
+      ],
+      "alternatives": [
+        {
+          "id": "hog_svm",
+          "why": "Важна форма."
+        }
+      ],
+      "neural_instead": "Поиск похожего кадра по смыслу: my_containers.",
+      "questions": [
+        "Цвет несёт класс?"
+      ]
+    },
+    {
+      "id": "mog2",
+      "family": "my_cv",
+      "title": "Вычитание фона MOG2",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "background_subtraction",
+        "motion"
+      ],
+      "input_types": [
+        "video"
+      ],
+      "output": "foreground_mask",
+      "needs_labels": false,
+      "min_samples": 8,
+      "interpretability": "high",
+      "when": "Стационарная камера, нужно отделить движущийся объект от фона.",
+      "why": "Смесь гауссиан на пиксель обновляет фон и даёт маску движения.",
+      "not_when": "Камера едет, свет резко скачет, фон сам движется.",
+      "data": "Видео или последовательность кадров.",
+      "metrics": [
+        "fg_ratio",
+        "iou_if_labeled"
+      ],
+      "pitfalls": [
+        "Тени.",
+        "Медленный старт модели фона."
+      ],
+      "alternatives": [
+        {
+          "id": "template_match",
+          "why": "Объект неподвижен, нужна локализация эталона."
+        }
+      ],
+      "neural_instead": "Детекция классов на движущейся камере: my_containers.",
+      "questions": [
+        "Камера неподвижна?"
+      ]
+    },
+    {
+      "id": "watershed",
+      "family": "my_cv",
+      "title": "Watershed",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "segmentation"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "regions",
+      "needs_labels": false,
+      "min_samples": 1,
+      "interpretability": "medium",
+      "when": "Нужно разделить касающиеся объекты на контрастном кадре.",
+      "why": "Маркеры и рельеф яркости режут слипшиеся пятна.",
+      "not_when": "Нет понятных маркеров, слабый контраст.",
+      "data": "Кадр, порог, маркеры переднего плана.",
+      "metrics": [
+        "n_regions",
+        "iou_if_labeled"
+      ],
+      "pitfalls": [
+        "Пересегментация без маркеров.",
+        "Шум порога."
+      ],
+      "alternatives": [
+        {
+          "id": "grabcut",
+          "why": "Один объект, есть рамка."
+        }
+      ],
+      "neural_instead": "Семантическая сегментация классов: my_containers.",
+      "questions": [
+        "Объекты касаются друг друга?"
+      ]
+    },
+    {
+      "id": "grabcut",
+      "family": "my_cv",
+      "title": "GrabCut",
+      "license": "Apache-2.0",
+      "library": "opencv",
+      "tasks": [
+        "segmentation"
+      ],
+      "input_types": [
+        "image"
+      ],
+      "output": "mask",
+      "needs_labels": false,
+      "min_samples": 1,
+      "interpretability": "medium",
+      "when": "Один объект, есть грубая рамка, фон относительно однороден.",
+      "why": "Итеративно отделяет передний план по цвету внутри рамки.",
+      "not_when": "Много объектов, пёстрый фон, нет рамки.",
+      "data": "Кадр и прямоугольник вокруг объекта.",
+      "metrics": [
+        "fg_ratio",
+        "iou_if_labeled"
+      ],
+      "pitfalls": [
+        "Рамка слишком тесная.",
+        "Объект цвета фона."
+      ],
+      "alternatives": [
+        {
+          "id": "watershed",
+          "why": "Несколько касающихся пятен."
+        }
+      ],
+      "neural_instead": "Маска по точке на сложной сцене: SAM 2 в my_containers.",
+      "questions": [
+        "Есть рамка вокруг одного объекта?"
+      ]
+    },
+    {
+      "id": "popularity",
+      "family": "my_recommenders",
+      "title": "Популярность",
+      "license": "BSD-3-Clause",
+      "library": "pandas",
+      "tasks": [
+        "recommendation",
+        "baseline"
+      ],
+      "input_types": [
+        "events"
+      ],
+      "output": "ranked_items",
+      "needs_labels": false,
+      "min_samples": 10,
+      "interpretability": "high",
+      "when": "Холодный старт, нет истории пользователя, нужен baseline рекомендаций.",
+      "why": "Самые частые объекты часто сильнее сложной модели на новых пользователях.",
+      "not_when": "Нужна персонализация при богатой истории.",
+      "data": "События user-item.",
+      "metrics": [
+        "recall_at_k",
+        "coverage"
+      ],
+      "pitfalls": [
+        "Сравнивать персональные модели без этого baseline.",
+        "Популярность одного хита."
+      ],
+      "alternatives": [
+        {
+          "id": "item_knn",
+          "why": "Есть история пользователя."
+        }
+      ],
+      "neural_instead": "Не нужен для baseline.",
+      "questions": [
+        "Есть ли история конкретного пользователя?"
+      ]
+    },
+    {
+      "id": "item_knn",
+      "family": "my_recommenders",
+      "title": "Item-kNN",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "recommendation"
+      ],
+      "input_types": [
+        "events"
+      ],
+      "output": "ranked_items",
+      "needs_labels": false,
+      "min_samples": 30,
+      "interpretability": "medium",
+      "when": "Есть матрица пользователь-объект, нужна простая персонализация.",
+      "why": "Рекомендует объекты, похожие на уже выбранные, по совместным оценкам.",
+      "not_when": "Почти нет пересечений пользователей.",
+      "data": "Явные или неявные оценки.",
+      "metrics": [
+        "recall_at_k",
+        "ndcg"
+      ],
+      "pitfalls": [
+        "Популярные объекты забивают соседей.",
+        "Холодный item."
+      ],
+      "alternatives": [
+        {
+          "id": "content_tfidf",
+          "why": "Мало оценок, есть текст карточки."
+        }
+      ],
+      "neural_instead": "Огромный каталог и сложные последовательности кликов.",
+      "questions": [
+        "Есть пересечения пользователей по объектам?"
+      ]
+    },
+    {
+      "id": "content_tfidf",
+      "family": "my_recommenders",
+      "title": "Контентные рекомендации TF-IDF",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "recommendation"
+      ],
+      "input_types": [
+        "text",
+        "events"
+      ],
+      "output": "ranked_items",
+      "needs_labels": false,
+      "min_samples": 5,
+      "interpretability": "high",
+      "when": "У объектов есть текст или атрибуты, оценок мало.",
+      "why": "Похожие карточки находятся по словам описания, без матрицы оценок.",
+      "not_when": "Описания пустые или одинаковые.",
+      "data": "Текст или атрибуты объектов.",
+      "metrics": [
+        "recall_at_k"
+      ],
+      "pitfalls": [
+        "Рекомендовать только почти дубликаты.",
+        "Игнорировать популярность."
+      ],
+      "alternatives": [
+        {
+          "id": "item_knn",
+          "why": "Оценок уже достаточно."
+        }
+      ],
+      "neural_instead": "Семантическая близость описаний разными словами.",
+      "questions": [
+        "Есть описания объектов?"
+      ]
+    },
+    {
+      "id": "pca",
+      "family": "my_dimred",
+      "title": "PCA",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "dimred",
+        "visualization",
+        "compression"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "components",
+      "needs_labels": false,
+      "min_samples": 20,
+      "interpretability": "medium",
+      "when": "Нужно сжать числовые признаки, убрать корреляцию, увидеть главные оси.",
+      "why": "Линейные компоненты максимальной дисперсии. База перед кластеризацией и визуализацией.",
+      "not_when": "Нужна нелинейная развёртка для картинки кластеров: тогда t-SNE только для просмотра.",
+      "data": "Масштабированная числовая таблица.",
+      "metrics": [
+        "explained_variance"
+      ],
+      "pitfalls": [
+        "PCA на немасштабированных признаках.",
+        "Кормить t-SNE/PCA координаты в модель без проверки."
+      ],
+      "alternatives": [
+        {
+          "id": "nmf",
+          "why": "Признаки неотрицательные и нужна аддитивность."
+        }
+      ],
+      "neural_instead": "Нелинейный эмбеддинг картинок.",
+      "questions": [
+        "Признаки числовые и коррелируют?"
+      ]
+    },
+    {
+      "id": "svd_lsa",
+      "family": "my_dimred",
+      "title": "Truncated SVD / LSA",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "dimred",
+        "text_search"
+      ],
+      "input_types": [
+        "sparse_text"
+      ],
+      "output": "components",
+      "needs_labels": false,
+      "min_samples": 20,
+      "interpretability": "low",
+      "when": "Разреженная матрица TF-IDF, нужно сжать документы.",
+      "why": "SVD на разреженной матрице даёт латентные темы поиска LSA.",
+      "not_when": "Плотная небольшая таблица: обычный PCA проще.",
+      "data": "Разреженные текстовые признаки.",
+      "metrics": [
+        "explained_variance"
+      ],
+      "pitfalls": [
+        "Слишком мало компонент для поиска."
+      ],
+      "alternatives": [
+        {
+          "id": "bm25",
+          "why": "Нужен лексический поиск без сжатия."
+        }
+      ],
+      "neural_instead": "Семантический поиск.",
+      "questions": [
+        "Вход — TF-IDF?"
+      ]
+    },
+    {
+      "id": "nmf",
+      "family": "my_dimred",
+      "title": "NMF",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "dimred",
+        "parts"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "components",
+      "needs_labels": false,
+      "min_samples": 20,
+      "interpretability": "medium",
+      "when": "Неотрицательные признаки: спектры, счётчики, интенсивности.",
+      "why": "Компоненты складываются как части целого и проще читаются.",
+      "not_when": "Есть отрицательные значения.",
+      "data": "Неотрицательная матрица.",
+      "metrics": [
+        "reconstruction_error"
+      ],
+      "pitfalls": [
+        "Подать отрицательные числа.",
+        "Не сойтись по итерациям."
+      ],
+      "alternatives": [
+        {
+          "id": "pca",
+          "why": "Знак признаков произвольный."
+        }
+      ],
+      "neural_instead": "Не требуется.",
+      "questions": [
+        "Все значения неотрицательные?"
+      ]
+    },
+    {
+      "id": "tsne",
+      "family": "my_dimred",
+      "title": "t-SNE",
+      "license": "BSD-3-Clause",
+      "library": "scikit-learn",
+      "tasks": [
+        "visualization"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "2d_embedding",
+      "needs_labels": false,
+      "min_samples": 30,
+      "interpretability": "low",
+      "when": "Нужно глазами проверить, разделяются ли группы на плоскости.",
+      "why": "Сохраняет локальную соседственность. Хорош для картинки, не для модели.",
+      "not_when": "Нужны признаки для обучения: расстояния между дальними кластерами на t-SNE врать могут.",
+      "data": "Числовая таблица, лучше после PCA.",
+      "metrics": [
+        "visual_separation"
+      ],
+      "pitfalls": [
+        "Подбирать perplexity под желаемую картинку.",
+        "Кластеризовать координаты t-SNE как истину."
+      ],
+      "alternatives": [
+        {
+          "id": "pca",
+          "why": "Нужны воспроизводимые оси для модели."
+        }
+      ],
+      "neural_instead": "Не требуется.",
+      "questions": [
+        "Это визуализация или признаки для модели?"
+      ]
+    },
+    {
+      "id": "kaplan_meier",
+      "family": "my_survival",
+      "title": "Каплан-Майер",
+      "license": "BSD-3-Clause",
+      "library": "statsmodels",
+      "tasks": [
+        "survival"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "survival_curve",
+      "needs_labels": true,
+      "min_samples": 30,
+      "interpretability": "high",
+      "when": "Нужна кривая дожития или времени до события с цензурированием.",
+      "why": "Учитывает объекты, у которых событие ещё не наступило. База анализа надёжности и оттока.",
+      "not_when": "Нужен вклад признаков: тогда Cox.",
+      "data": "Время наблюдения и флаг события.",
+      "metrics": [
+        "median_time",
+        "survival_at_t"
+      ],
+      "pitfalls": [
+        "Выкинуть цензурированные строки.",
+        "Считать среднее время без цензуры."
+      ],
+      "alternatives": [
+        {
+          "id": "cox_ph",
+          "why": "Нужны факторы риска."
+        }
+      ],
+      "neural_instead": "Не требуется для базовой кривой.",
+      "questions": [
+        "Есть цензурирование?"
+      ]
+    },
+    {
+      "id": "cox_ph",
+      "family": "my_survival",
+      "title": "Модель Кокса",
+      "license": "BSD-3-Clause",
+      "library": "statsmodels",
+      "tasks": [
+        "survival",
+        "risk"
+      ],
+      "input_types": [
+        "table"
+      ],
+      "output": "hazard_ratio",
+      "needs_labels": true,
+      "min_samples": 50,
+      "interpretability": "high",
+      "when": "Время до события и признаки риска, часть наблюдений цензурирована.",
+      "why": "Оценивает, как признаки меняют риск, не требуя полного наблюдения всех объектов.",
+      "not_when": "Нет времени события, только бинарный класс в фиксированном окне: тогда обычная классификация.",
+      "data": "time, event, признаки. Проверить пропорциональность рисков.",
+      "metrics": [
+        "concordance",
+        "hazard_ratio"
+      ],
+      "pitfalls": [
+        "Игнорировать цензуру.",
+        "Сильная корреляция признаков."
+      ],
+      "alternatives": [
+        {
+          "id": "kaplan_meier",
+          "why": "Признаков нет, нужна только кривая."
+        }
+      ],
+      "neural_instead": "Не требуется.",
+      "questions": [
+        "Есть время до события и цензура?"
+      ]
+    }
+  ]
+}

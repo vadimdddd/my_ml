@@ -1,0 +1,5 @@
+# Why this file exists: keep text files UTF-8 with LF, matching my_containers.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.joblib binary
