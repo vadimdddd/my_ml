@@ -90,7 +90,7 @@ def main() -> None:
         fail("README.md missing decision section")
     if "Шаблон ответа" not in agents:
         fail("AGENTS.md missing answer template")
-    for extra in ("DECISION.md", "CONTRIBUTING.md", "examples/agent_answers.md"):
+    for extra in ("DECISION.md", "CONTRIBUTING.md", "examples/agent_answers.md", "examples/task_guide.md"):
         if not (ROOT / extra).is_file():
             fail(f"missing {extra}")
     families = set()

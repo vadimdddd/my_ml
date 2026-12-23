@@ -5,7 +5,7 @@ description: Selects a classical ML method without neural networks from the my_m
 
 # Выбор классического ML-метода
 
-Читай `AGENTS.md`, `DECISION.md`, затем `README.md` (раздел «Какой метод брать») и `catalog/methods.json`. Примеры ответов: `examples/agent_answers.md`.
+Читай `AGENTS.md`, `DECISION.md`, затем `README.md` (раздел «Какой метод брать») и `catalog/methods.json`. Примеры ответов: `examples/agent_answers.md`. Разборы задач и сводная таблица: `examples/task_guide.md`.
 
 1. Разбери вход, выход, разметку, объём и ограничения.
 2. Если классики мало, скажи это и укажи https://github.com/vadimdddd/my_containers.

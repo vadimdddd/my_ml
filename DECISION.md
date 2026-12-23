@@ -54,3 +54,5 @@
 ## 7. Когда остановиться
 
 Если baseline не побит на отложенной выборке, сложный метод не нужен. Если вход сырой и классика даёт только слабый baseline, так и скажи и укажи [my_containers](https://github.com/vadimdddd/my_containers).
+
+Готовые постановки и сравнение методов внутри задачи: [examples/task_guide.md](examples/task_guide.md).
